@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { fetchLedger, parseTransaction, type ParsedTx } from "../src/solana.js";
+
+const W = "WalletAAAA";
+const tx = (over: Partial<ParsedTx> = {}): ParsedTx => ({
+  slot: 100,
+  blockTime: 1_764_547_200,
+  transaction: { signatures: ["sigOne"], message: { accountKeys: [{ pubkey: "Other" }, { pubkey: W }] } },
+  meta: {
+    err: null,
+    preBalances: [5_000_000_000, 2_000_000_000],
+    postBalances: [4_000_000_000, 2_999_995_000],
+    preTokenBalances: [
+      { accountIndex: 3, mint: "MintX", owner: W, uiTokenAmount: { amount: "5000000", decimals: 6 } },
+      { accountIndex: 4, mint: "MintX", owner: "Someone", uiTokenAmount: { amount: "9", decimals: 6 } },
+    ],
+    postTokenBalances: [
+      { accountIndex: 3, mint: "MintX", owner: W, uiTokenAmount: { amount: "2000000", decimals: 6 } },
+      { accountIndex: 5, mint: "MintY", owner: W, uiTokenAmount: { amount: "700", decimals: 2 } },
+    ],
+  },
+  ...over,
+});
+
+describe("parseTransaction", () => {
+  it("reads SOL and per-token deltas for the wallet only", () => {
+    const out = parseTransaction(tx(), W);
+    expect(out.map((e) => [e.mint, e.delta])).toEqual([
+      ["SOL", 999_995_000n],
+      ["MintX", -3_000_000n],
+      ["MintY", 700n],
+    ]);
+    expect(out.every((e) => e.signature === "sigOne" && e.time === 1_764_547_200)).toBe(true);
+  });
+  it("accepts account keys given as plain strings", () => {
+    const t = tx();
+    t.transaction.message.accountKeys = ["Other", W];
+    expect(parseTransaction(t, W)[0]?.mint).toBe("SOL");
+  });
+  it("skips transactions with no block time or no meta", () => {
+    expect(parseTransaction(tx({ blockTime: null }), W)).toEqual([]);
+    expect(parseTransaction(tx({ meta: null }), W)).toEqual([]);
+  });
+  it("ignores a wallet that is not in the transaction", () => {
+    expect(parseTransaction(tx(), "Nobody")).toEqual([]);
+  });
+});
+
+describe("fetchLedger", () => {
+  const reply = (result: unknown, status = 200) => new Response(JSON.stringify({ result }), { status });
+
+  it("retries on 429 with backoff and then succeeds", async () => {
+    let calls = 0;
+    const waits: number[] = [];
+    const fetchImpl = (async (_u: string, init: { body: string }) => {
+      const { method } = JSON.parse(init.body) as { method: string };
+      if (method === "getSignaturesForAddress") {
+        calls++;
+        return calls < 3 ? new Response("", { status: 429 }) : reply([{ signature: "sigOne" }]);
+      }
+      return reply(tx());
+    }) as unknown as typeof fetch;
+    const r = await fetchLedger(W, { url: "x", fetchImpl, sleep: async (ms) => void waits.push(ms) });
+    expect(calls).toBe(3);
+    expect(waits).toHaveLength(2);
+    expect(r.entries).toHaveLength(3);
+    expect(r.truncated).toBe(false);
+  });
+
+  it("gives up after maxAttempts instead of looping forever", async () => {
+    const fetchImpl = (async () => new Response("", { status: 429 })) as unknown as typeof fetch;
+    await expect(fetchLedger(W, { url: "x", fetchImpl, maxAttempts: 2, sleep: async () => {} })).rejects.toThrow(/429/);
+  });
+
+  it("reports truncation when the wallet has more history than the limit", async () => {
+    const fetchImpl = (async (_u: string, init: { body: string }) => {
+      const { method, params } = JSON.parse(init.body) as { method: string; params: [string, { limit: number }] };
+      if (method === "getSignaturesForAddress") {
+        return reply(Array.from({ length: params[1].limit }, (_, i) => ({ signature: `s${i}` })));
+      }
+      return reply(tx());
+    }) as unknown as typeof fetch;
+    const r = await fetchLedger(W, { url: "x", fetchImpl, maxTransactions: 5, sleep: async () => {} });
+    expect(r.signaturesSeen).toBe(5);
+    expect(r.truncated).toBe(true);
+  });
+});

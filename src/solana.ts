@@ -1,0 +1,129 @@
+import { NATIVE_SOL, type LedgerEntry } from "./types.js";
+
+// Minimal shape of getTransaction (jsonParsed, maxSupportedTransactionVersion 0) that we read.
+export interface ParsedTx {
+  slot: number;
+  blockTime: number | null;
+  transaction: { signatures: string[]; message: { accountKeys: Array<string | { pubkey: string }> } };
+  meta: {
+    err: unknown;
+    preBalances: number[];
+    postBalances: number[];
+    preTokenBalances?: TokenBalance[];
+    postTokenBalances?: TokenBalance[];
+  } | null;
+}
+interface TokenBalance {
+  accountIndex: number;
+  mint: string;
+  owner?: string;
+  uiTokenAmount: { amount: string; decimals: number };
+}
+
+const keyOf = (k: string | { pubkey: string }): string => (typeof k === "string" ? k : k.pubkey);
+
+/** Balance changes of `wallet` in one transaction: SOL (lamports, fee included) plus each token it owns. */
+export function parseTransaction(tx: ParsedTx, wallet: string): LedgerEntry[] {
+  if (!tx.meta || tx.blockTime === null) return [];
+  const signature = tx.transaction.signatures[0];
+  if (!signature) return [];
+  const base = { signature, slot: tx.slot, time: tx.blockTime };
+  const out: LedgerEntry[] = [];
+
+  const idx = tx.transaction.message.accountKeys.map(keyOf).indexOf(wallet);
+  if (idx >= 0) {
+    const delta = BigInt(tx.meta.postBalances[idx] ?? 0) - BigInt(tx.meta.preBalances[idx] ?? 0);
+    if (delta !== 0n) out.push({ ...base, mint: NATIVE_SOL, delta, decimals: 9 });
+  }
+
+  const sums = new Map<string, { delta: bigint; decimals: number }>();
+  const add = (list: TokenBalance[] | undefined, sign: 1n | -1n) => {
+    for (const b of list ?? []) {
+      if (b.owner !== wallet) continue;
+      const cur = sums.get(b.mint) ?? { delta: 0n, decimals: b.uiTokenAmount.decimals };
+      cur.delta += sign * BigInt(b.uiTokenAmount.amount);
+      sums.set(b.mint, cur);
+    }
+  };
+  add(tx.meta.postTokenBalances, 1n);
+  add(tx.meta.preTokenBalances, -1n);
+  for (const [mint, { delta, decimals }] of [...sums].sort(([a], [b]) => a.localeCompare(b))) {
+    if (delta !== 0n) out.push({ ...base, mint, delta, decimals });
+  }
+  return out;
+}
+
+export interface RpcOptions {
+  url: string;
+  fetchImpl?: typeof fetch;
+  maxAttempts?: number;
+  sleep?: (ms: number) => Promise<void>;
+}
+
+async function rpc<T>(o: RpcOptions, method: string, params: unknown[]): Promise<T> {
+  const f = o.fetchImpl ?? fetch;
+  const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const max = o.maxAttempts ?? 5;
+  for (let attempt = 1; ; attempt++) {
+    const res = await f(o.url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    // Public RPC rate-limits with 429; back off and retry. Other 4xx are permanent.
+    if (res.status === 429 || res.status >= 500) {
+      if (attempt >= max) throw new Error(`${method}: HTTP ${res.status} after ${attempt} attempts`);
+      const wait = Math.min(8000, 400 * 2 ** attempt) + Math.floor(Math.random() * 200);
+      await sleep(wait);
+      continue;
+    }
+    if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
+    const body = (await res.json()) as { result?: T; error?: { message: string } };
+    if (body.error) throw new Error(`${method}: ${body.error.message}`);
+    return body.result as T;
+  }
+}
+
+export interface FetchResult {
+  entries: LedgerEntry[];
+  signaturesSeen: number;
+  truncated: boolean; // true when the wallet has more history than maxTransactions
+}
+
+/** Read the newest `maxTransactions` transactions of a wallet. Says so when history was cut short. */
+export async function fetchLedger(
+  wallet: string,
+  o: RpcOptions & { maxTransactions?: number; onProgress?: (done: number, total: number) => void },
+): Promise<FetchResult> {
+  const limit = o.maxTransactions ?? 300;
+  const sigs: string[] = [];
+  let before: string | undefined;
+  let truncated = false;
+  while (sigs.length < limit) {
+    const page = await rpc<Array<{ signature: string }>>(o, "getSignaturesForAddress", [
+      wallet,
+      { limit: Math.min(1000, limit - sigs.length), ...(before ? { before } : {}) },
+    ]);
+    if (page.length === 0) break;
+    for (const s of page) sigs.push(s.signature);
+    before = page[page.length - 1]?.signature;
+    if (page.length < Math.min(1000, limit - (sigs.length - page.length))) break;
+    if (sigs.length >= limit) truncated = true;
+  }
+  const entries: LedgerEntry[] = [];
+  let done = 0;
+  const queue = [...sigs];
+  const worker = async () => {
+    for (let sig = queue.shift(); sig !== undefined; sig = queue.shift()) {
+      const tx = await rpc<ParsedTx | null>(o, "getTransaction", [
+        sig,
+        { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 },
+      ]);
+      if (tx) entries.push(...parseTransaction(tx, wallet));
+      o.onProgress?.(++done, sigs.length);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  entries.sort((a, b) => a.time - b.time || a.slot - b.slot || a.signature.localeCompare(b.signature) || a.mint.localeCompare(b.mint));
+  return { entries, signaturesSeen: sigs.length, truncated };
+}
