@@ -1,6 +1,6 @@
 import { DEFAULT_FLAG_OPTIONS, flagsFor, type FlagOptions } from "./flags.js";
 import { valueOf } from "./money.js";
-import type { Holding, LedgerEntry, PnL, PriceLookup, Valuation } from "./types.js";
+import { NATIVE_SOL, type Holding, type LedgerEntry, type PnL, type PriceLookup, type Valuation } from "./types.js";
 
 export function sortEntries(entries: readonly LedgerEntry[]): LedgerEntry[] {
   return [...entries].sort(
@@ -19,6 +19,43 @@ export function balancesAt(entries: readonly LedgerEntry[], asOf: number): Map<s
   return out;
 }
 
+export interface CurrentView {
+  sol: { balance: bigint; slot: number };
+  tokens: ReadonlyMap<string, { balance: bigint; decimals: number }>;
+  tokenSlot: number;
+}
+
+/**
+ * Balances at `asOf`, worked back from what the chain holds now: now minus every change after that time.
+ * Exact as long as `entries` reaches back to `asOf`; it does not need the older history. Changes in blocks newer than the
+ * slot the balance was read at are ignored, because the balance does not include them yet.
+ */
+export function anchoredBalances(current: CurrentView, entries: readonly LedgerEntry[], asOf: number): Map<string, { balance: bigint; decimals: number }> {
+  const out = new Map<string, { balance: bigint; decimals: number }>();
+  out.set(NATIVE_SOL, { balance: current.sol.balance, decimals: 9 });
+  for (const [mint, v] of current.tokens) out.set(mint, { balance: v.balance, decimals: v.decimals });
+  for (const e of entries) {
+    const readAt = e.mint === NATIVE_SOL ? current.sol.slot : current.tokenSlot;
+    if (e.time <= asOf || e.slot > readAt) continue;
+    const cur = out.get(e.mint) ?? { balance: 0n, decimals: e.decimals };
+    cur.balance -= e.delta;
+    out.set(e.mint, cur);
+  }
+  return out;
+}
+
+/** Positions held when the history read begins, as dated entries, so cost basis can start from them (priced at that date). */
+export function openingEntries(current: CurrentView, entries: readonly LedgerEntry[]): LedgerEntry[] {
+  if (entries.length === 0) return [];
+  const first = sortEntries(entries)[0]!;
+  const before = anchoredBalances(current, entries, first.time - 1);
+  const out: LedgerEntry[] = [];
+  for (const [mint, { balance, decimals }] of before) {
+    if (balance > 0n) out.push({ signature: "opening", slot: 0, time: first.time - 1, mint, delta: balance, decimals });
+  }
+  return out.sort((a, b) => a.mint.localeCompare(b.mint));
+}
+
 /** What the wallet held on `asOf`, priced, with trust flags. Totals are shown twice: all holdings and trusted only. */
 export function valueWallet(
   entries: readonly LedgerEntry[],
@@ -26,9 +63,10 @@ export function valueWallet(
   lookup: PriceLookup,
   symbols: ReadonlyMap<string, string> = new Map(),
   opts: FlagOptions = DEFAULT_FLAG_OPTIONS,
+  balances?: ReadonlyMap<string, { balance: bigint; decimals: number }>,
 ): Valuation {
   const holdings: Holding[] = [];
-  for (const [mint, { balance, decimals }] of balancesAt(entries, asOf)) {
+  for (const [mint, { balance, decimals }] of balances ?? balancesAt(entries, asOf)) {
     if (balance === 0n) continue;
     const price = lookup(mint, asOf);
     const valueUsd = price ? valueOf(balance, decimals, price.priceUsd) : undefined;

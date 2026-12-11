@@ -17,6 +17,7 @@ export interface ReportInput {
   truncated: boolean;
   valuation: Valuation;
   pnl: PnL;
+  pnlStartsAt?: string; // date of the first transaction read; cost basis starts there
 }
 
 export interface ReportHolding {
@@ -54,6 +55,7 @@ export function buildReport(i: ReportInput) {
       realizedUsd: usdToString(p.realizedUsd), realizedDisposals: p.realizedDisposals, unknownBasisDisposals: p.unknownBasisDisposals,
       shortfallMints: p.shortfallMints, openLots: p.openLots, unrealizedUsd: usdToString(p.unrealizedUsd), unrealizedUnpriced: p.unrealizedUnpriced,
     },
+    ...(i.pnlStartsAt ? { pnlStartsAt: i.pnlStartsAt } : {}),
     fingerprint: { root: fp.root, lineCount: holdings.length },
   };
 }

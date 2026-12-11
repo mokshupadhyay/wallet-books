@@ -152,3 +152,34 @@ export async function fetchLedger(
   entries.sort((a, b) => a.time - b.time || a.slot - b.slot || a.signature.localeCompare(b.signature) || a.mint.localeCompare(b.mint));
   return { entries, signaturesSeen: sigs.length, truncated };
 }
+
+export const TOKEN_PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
+
+export interface CurrentBalances {
+  sol: { balance: bigint; slot: number };
+  tokens: Map<string, { balance: bigint; decimals: number }>;
+  tokenSlot: number; // the slot the token balances were read at (the older of the two programs)
+}
+
+interface ParsedAccounts {
+  context: { slot: number };
+  value: Array<{ account: { data: { parsed: { info: { mint: string; tokenAmount: { amount: string; decimals: number } } } } } }>;
+}
+
+/** What the wallet holds right now, from the chain itself. Balances at an earlier date are worked out from these, not from a partial history. */
+export async function fetchCurrentBalances(wallet: string, o: RpcOptions): Promise<CurrentBalances> {
+  const sol = await rpc<{ context: { slot: number }; value: number }>(o, "getBalance", [wallet]);
+  const tokens = new Map<string, { balance: bigint; decimals: number }>();
+  let tokenSlot = Number.POSITIVE_INFINITY;
+  for (const programId of TOKEN_PROGRAMS) {
+    const r = await rpc<ParsedAccounts>(o, "getTokenAccountsByOwner", [wallet, { programId }, { encoding: "jsonParsed" }]);
+    tokenSlot = Math.min(tokenSlot, r.context.slot);
+    for (const a of r.value) {
+      const { mint, tokenAmount } = a.account.data.parsed.info;
+      const cur = tokens.get(mint) ?? { balance: 0n, decimals: tokenAmount.decimals };
+      cur.balance += BigInt(tokenAmount.amount);
+      tokens.set(mint, cur);
+    }
+  }
+  return { sol: { balance: BigInt(sol.value), slot: sol.context.slot }, tokens, tokenSlot };
+}

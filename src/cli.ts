@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { computePnL, valueWallet } from "./books.js";
+import { anchoredBalances, computePnL, openingEntries, sortEntries, valueWallet } from "./books.js";
 import { ATTRIBUTION, Coingecko, PRO_BASE } from "./coingecko.js";
 import { buildPricing } from "./pricing.js";
 import { buildReport, endOfDayUtc } from "./report.js";
-import { fetchLedger } from "./solana.js";
+import { fetchCurrentBalances, fetchLedger } from "./solana.js";
 
 const USAGE = `books <wallet> --date YYYY-MM-DD [--max-tx 300] [--rpc <url>] [--concurrency 2] [--out out]
   Writes out/report.json (what the wallet held that day, priced, with trust flags). ${ATTRIBUTION}.
@@ -36,13 +36,23 @@ async function main() {
   });
   const max = f["max-tx"] ? Number(f["max-tx"]) : 300;
   if (!(max >= 1 && max <= 5000)) throw new Error("--max-tx must be between 1 and 5000");
+  const rpcOpts = { url: f.rpc ?? process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com" };
+  // Read the balances first: every transaction up to that slot is then in the ledger read after it, so nothing falls between the two.
+  const current = await fetchCurrentBalances(wallet, rpcOpts);
   process.stderr.write(`Reading up to ${max} transactions of ${wallet}...\n`);
   const ledger = await fetchLedger(wallet, { url: f.rpc ?? process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com", maxTransactions: max, cacheDir: ".cache/solana", concurrency: f.concurrency ? Number(f.concurrency) : 2, onProgress: (d, t) => d % 25 === 0 && process.stderr.write(`  ${d}/${t}\n`) });
-  process.stderr.write(`Pricing ${new Set(ledger.entries.map((e) => e.mint)).size} tokens...\n`);
-  const pricing = await buildPricing(cg, ledger.entries, asOf, (d, t) => d % 10 === 0 && process.stderr.write(`  ${d}/${t}\n`));
-  const valuation = valueWallet(ledger.entries, asOf, pricing.lookup, pricing.symbols);
-  const pnl = computePnL(ledger.entries, asOf, pricing.lookup);
-  const report = buildReport({ wallet, asOfDate: f.date, asOf, transactionsRead: ledger.signaturesSeen, truncated: ledger.truncated, valuation, pnl });
+  // Balances on the date come from the chain's balance now minus later changes, so the window only has to reach back to the date.
+  const oldest = sortEntries(ledger.entries)[0]?.time;
+  if (ledger.truncated && (oldest === undefined || oldest > asOf)) {
+    throw new Error(`The ${max} newest transactions start after ${f.date}, so the balance on that date cannot be worked out. Use a later date or raise --max-tx.`);
+  }
+  const balances = anchoredBalances(current, ledger.entries, asOf);
+  const withOpening = [...openingEntries(current, ledger.entries), ...ledger.entries];
+  process.stderr.write(`Pricing ${new Set([...withOpening.map((e) => e.mint), ...balances.keys()]).size} tokens...\n`);
+  const pricing = await buildPricing(cg, withOpening, asOf, (d, t) => d % 10 === 0 && process.stderr.write(`  ${d}/${t}\n`));
+  const valuation = valueWallet(withOpening, asOf, pricing.lookup, pricing.symbols, undefined, balances);
+  const pnl = computePnL(withOpening, asOf, pricing.lookup);
+  const report = buildReport({ wallet, asOfDate: f.date, asOf, transactionsRead: ledger.signaturesSeen, truncated: ledger.truncated, valuation, pnl, ...(oldest !== undefined ? { pnlStartsAt: new Date(oldest * 1000).toISOString().slice(0, 10) } : {}) });
   const dir = f.out ?? "out";
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "report.json"), JSON.stringify(report, null, 2));
