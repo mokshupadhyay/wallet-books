@@ -44,6 +44,58 @@ export function anchoredBalances(current: CurrentView, entries: readonly LedgerE
   return out;
 }
 
+/** Per mint: the sum of changes after `asOf` that the balance read already includes. Balance on the date = balance now minus this. */
+export function laterChanges(current: CurrentView, entries: readonly LedgerEntry[], asOf: number): Map<string, bigint> {
+  const out = new Map<string, bigint>();
+  for (const e of entries) {
+    const readAt = e.mint === NATIVE_SOL ? current.sol.slot : current.tokenSlot;
+    if (e.time <= asOf || e.slot > readAt) continue;
+    out.set(e.mint, (out.get(e.mint) ?? 0n) + e.delta);
+  }
+  return out;
+}
+
+export interface Continuity {
+  linksChecked: number;
+  /** Places where a transaction's balance before it is not the balance after the one before it: a transaction may be missing. */
+  breaks: Array<{ mint: string; signature: string; slot: number }>;
+}
+
+/**
+ * An independent check on the ledger: the chain gives the balance after each transaction, so each transaction's balance before
+ * (after minus change) must equal the balance after the previous one. A mismatch means a transaction is missing or misread.
+ * Transactions in one block have no known order, so inside a block the chain is walked from the previous balance.
+ */
+export function checkContinuity(entries: readonly LedgerEntry[]): Continuity {
+  const byMint = new Map<string, LedgerEntry[]>();
+  for (const e of entries) if (e.post !== undefined) byMint.set(e.mint, [...(byMint.get(e.mint) ?? []), e]);
+  const pre = (e: LedgerEntry): bigint => e.post! - e.delta;
+  let linksChecked = 0;
+  const breaks: Continuity["breaks"] = [];
+  for (const [mint, list] of [...byMint].sort(([a], [b]) => a.localeCompare(b))) {
+    const bySlot = new Map<number, LedgerEntry[]>();
+    for (const e of list) bySlot.set(e.slot, [...(bySlot.get(e.slot) ?? []), e]);
+    let cur: bigint | undefined;
+    for (const slot of [...bySlot.keys()].sort((a, b) => a - b)) {
+      const rest = [...bySlot.get(slot)!];
+      while (rest.length) {
+        let i = cur === undefined ? -1 : rest.findIndex((g) => pre(g) === cur);
+        if (i < 0) {
+          // Start of the chain (first block) or a hole: begin again from the entry nothing else in this block leads to.
+          i = rest.findIndex((g) => !rest.some((o) => o !== g && o.post === pre(g)));
+          if (i < 0) i = 0;
+          if (cur !== undefined) {
+            breaks.push({ mint, signature: rest[i]!.signature, slot });
+            linksChecked++;
+          }
+        } else linksChecked++;
+        cur = rest.splice(i, 1)[0]!.post;
+      }
+    }
+  }
+  return { linksChecked, breaks };
+}
+
 /** Positions held when the history read begins, as dated entries, so cost basis can start from them (priced at that date). */
 export function openingEntries(current: CurrentView, entries: readonly LedgerEntry[]): LedgerEntry[] {
   if (entries.length === 0) return [];

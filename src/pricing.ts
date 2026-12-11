@@ -2,7 +2,7 @@ import { decimalToScaled } from "./money.js";
 import type { Coingecko } from "./coingecko.js";
 import { NATIVE_SOL, type LedgerEntry, type PriceLookup, type PricePoint, type PriceSourceKind } from "./types.js";
 
-interface Point { t: number; price: number; high?: number; low?: number }
+interface Point { t: number; price: number; open?: number; high?: number; low?: number }
 export interface Series { source: PriceSourceKind; endpoint: string; poolAddress?: string; liquidityUsd?: number; points: Point[] }
 
 // Response shapes as documented by Coingecko. Anything missing is treated as "no price", never guessed.
@@ -35,7 +35,7 @@ async function poolSeries(cg: Coingecko, mint: string, asOf: number): Promise<{ 
   const best = [...listed].sort((a, b) => Number(b.reserve_in_usd ?? 0) - Number(a.reserve_in_usd ?? 0))[0]!;
   const path = `/onchain/networks/solana/tokens/${mint}/ohlcv/day`;
   const res = await cg.get<OhlcvResp>(path, { limit: 120, before_timestamp: asOf + 1, currency: "usd" });
-  const points = (res?.data?.attributes?.ohlcv_list ?? []).filter((c) => ok(c[4])).map((c) => ({ t: c[0], price: c[4], high: c[2], low: c[3] }));
+  const points = (res?.data?.attributes?.ohlcv_list ?? []).filter((c) => ok(c[4])).map((c) => ({ t: c[0], price: c[4], ...(ok(c[1]) ? { open: c[1] } : {}), high: c[2], low: c[3] }));
   if (!points.length) return {};
   const reserve = Number(best.reserve_in_usd);
   const symbol = best.name?.split("/")[0]?.trim().toUpperCase();
@@ -76,26 +76,35 @@ export async function buildPricing(
   };
   await Promise.all([worker(), worker(), worker()]);
 
+  // The price known at `time`: the latest point at or before it. A later point would be knowledge from the future
+  // (a statement for 5 Dec must not use the 6 Dec price). A daily candle only has its close once the day is over.
   const lookup: PriceLookup = (mint, time) => {
     const s = series.get(mint);
     if (!s) return undefined;
     let best: Point | undefined;
-    for (const p of s.points) if (!best || Math.abs(p.t - time) < Math.abs(best.t - time)) best = p;
+    for (const p of s.points) if (p.t <= time && (!best || p.t > best.t)) best = p;
     if (!best) return undefined;
     let { high, low } = best;
+    let price = best.price;
+    let basis: PricePoint["basis"] = "point";
     if (s.source === "coin") {
       // A coin chart has no candles: take the range of the points that fall on the same UTC day.
       const day = Math.floor(best.t / DAY);
       const same = s.points.filter((p) => Math.floor(p.t / DAY) === day).map((p) => p.price);
       high = Math.max(...same);
       low = Math.min(...same);
+    } else {
+      const over = time >= best.t + DAY - 1;
+      if (!over && best.open !== undefined) price = best.open;
+      basis = over || best.open === undefined ? "day-close" : "day-open";
     }
     return {
       mint,
       time: best.t,
-      priceUsd: decimalToScaled(best.price),
+      priceUsd: decimalToScaled(price),
       source: s.source,
       endpoint: s.endpoint,
+      basis,
       ...(s.poolAddress ? { poolAddress: s.poolAddress } : {}),
       ...(s.liquidityUsd !== undefined ? { liquidityUsd: s.liquidityUsd } : {}),
       ...(high !== undefined ? { dayHigh: high } : {}),

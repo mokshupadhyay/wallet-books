@@ -8,6 +8,8 @@ export interface LedgerEntry {
   mint: string; // token mint address, or "SOL"
   delta: bigint;
   decimals: number;
+  /** The wallet's balance of this mint right after the transaction, as the chain reported it. Used to check the ledger has no hole. */
+  post?: bigint;
 }
 
 export type PriceSourceKind = "coin" | "pool";
@@ -23,6 +25,8 @@ export interface PricePoint {
   liquidityUsd?: number; // pool reserve in USD when source is a pool
   dayHigh?: number;
   dayLow?: number;
+  /** Which number of the source was used: a chart point, or the open or close of a daily candle. */
+  basis?: "point" | "day-open" | "day-close";
 }
 
 /** Looks up the price of a mint at a time. Returns undefined when nothing was found. */

@@ -234,3 +234,25 @@ table > tbody > tr:last-child > td { border-bottom: 0; }
   table { min-width: 540px; font-size: 0.88rem; }
   th, td { padding: 8px 8px; }
 }
+
+/* ---------- needs-a-check, filters, transactions ---------- */
+.check-card { border-color: #e6cf9f; background: #fffaf0; }
+.check-list { margin: 8px 0 0; padding-left: 18px; }
+.check-list li { margin: 6px 0; font-size: 0.92rem; }
+.check-value { font-variant-numeric: tabular-nums; font-weight: 650; }
+.note.ok { color: var(--accent); }
+.ext { color: var(--accent); font-size: 0.85rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tools input, .tools select { font: inherit; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; color: var(--ink); }
+.tools input { flex: 1 1 200px; min-width: 0; }
+.check-toggle { display: block; font-size: 0.88rem; margin: 6px 0 10px; color: var(--ink-soft); }
+.nowrap { white-space: nowrap; }
+.tx .change { font-size: 0.88rem; padding: 1px 0; }
+.tx .in { color: var(--accent); font-variant-numeric: tabular-nums; }
+.tx .out { color: var(--red); font-variant-numeric: tabular-nums; }
+.tx .tx-usd { color: var(--ink-soft); }
+.tx-after { opacity: 0.6; }
+@media (max-width: 620px) {
+  .totals { grid-template-columns: minmax(0, 1fr); }
+  .total-value { font-size: 1.7rem; }
+}

@@ -90,8 +90,9 @@ describe("pricing and the report", () => {
     const v = valueWallet(ledger, asOf, p.lookup, p.symbols);
     const r = buildReport({ wallet: "W", asOfDate: "2026-12-05", asOf, transactionsRead: 4, truncated: false, valuation: v, pnl: computePnL(ledger, asOf, p.lookup) });
     const sample = JSON.parse(readFileSync(join(import.meta.dirname, "../../wallet-books-ui/sample-report.json"), "utf8"));
-    expect(Object.keys(r).sort()).toEqual(Object.keys(sample).sort());
-    expect(Object.keys(r.holdings[0]!).sort()).toEqual(Object.keys(sample.holdings[0]).sort());
+    // The viewer reads every key of the sample; the report may carry more (ledger, proofs), never fewer.
+    for (const k of Object.keys(sample)) expect(Object.keys(r)).toContain(k);
+    for (const k of Object.keys(sample.holdings[0])) expect(Object.keys(r.holdings[0]!)).toContain(k);
     expect(r.attribution).toBe("Data by Coingecko API");
     // SOL 2 x 160 = 320.00, USDC 5 x 1 = 5.00, FROG 1 x 0.002 = 0.00 (too small to show). Trusted: SOL + USDC. Thin pool and spike block FROG.
     expect(r.totals).toEqual({ allUsd: "325.00", trustedUsd: "325.00", unpricedCount: 1 });

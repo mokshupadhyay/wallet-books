@@ -35,22 +35,23 @@ export function parseTransaction(tx: ParsedTx, wallet: string): LedgerEntry[] {
   const idx = tx.transaction.message.accountKeys.map(keyOf).indexOf(wallet);
   if (idx >= 0) {
     const delta = BigInt(tx.meta.postBalances[idx] ?? 0) - BigInt(tx.meta.preBalances[idx] ?? 0);
-    if (delta !== 0n) out.push({ ...base, mint: NATIVE_SOL, delta, decimals: 9 });
+    if (delta !== 0n) out.push({ ...base, mint: NATIVE_SOL, delta, decimals: 9, post: BigInt(tx.meta.postBalances[idx] ?? 0) });
   }
 
-  const sums = new Map<string, { delta: bigint; decimals: number }>();
+  const sums = new Map<string, { delta: bigint; decimals: number; post: bigint }>();
   const add = (list: TokenBalance[] | undefined, sign: 1n | -1n) => {
     for (const b of list ?? []) {
       if (b.owner !== wallet) continue;
-      const cur = sums.get(b.mint) ?? { delta: 0n, decimals: b.uiTokenAmount.decimals };
+      const cur = sums.get(b.mint) ?? { delta: 0n, decimals: b.uiTokenAmount.decimals, post: 0n };
       cur.delta += sign * BigInt(b.uiTokenAmount.amount);
+      if (sign === 1n) cur.post += BigInt(b.uiTokenAmount.amount);
       sums.set(b.mint, cur);
     }
   };
   add(tx.meta.postTokenBalances, 1n);
   add(tx.meta.preTokenBalances, -1n);
-  for (const [mint, { delta, decimals }] of [...sums].sort(([a], [b]) => a.localeCompare(b))) {
-    if (delta !== 0n) out.push({ ...base, mint, delta, decimals });
+  for (const [mint, { delta, decimals, post }] of [...sums].sort(([a], [b]) => a.localeCompare(b))) {
+    if (delta !== 0n) out.push({ ...base, mint, delta, decimals, post });
   }
   return out;
 }
