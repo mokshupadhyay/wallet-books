@@ -1,6 +1,6 @@
 # Wallet Books
 
-[![CI](https://github.com/OWNER/wallet-books/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/wallet-books/actions/workflows/ci.yml) <!-- TODO after the push: replace OWNER with the real GitHub name -->
+[![CI](https://github.com/mokshupadhyay/wallet-books/actions/workflows/ci.yml/badge.svg)](https://github.com/mokshupadhyay/wallet-books/actions/workflows/ci.yml)
 
 **What a Solana wallet was worth on any past date, how it got there, and which of the prices you can trust.**
 
@@ -71,7 +71,7 @@ Everything in this repository was written from 10 Dec 2026 on (see the commit hi
 ## Run it (5 commands)
 
 ```bash
-git clone <this repo> && cd wallet-books
+git clone https://github.com/mokshupadhyay/wallet-books && cd wallet-books
 npm ci
 cp .env.example .env            # then put your Coingecko key after COINGECKO_API_KEY=
 npx tsx src/cli.ts 6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf --date 2026-12-05
