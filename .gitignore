@@ -6,3 +6,4 @@ dist/
 *.key
 .cache/
 .vercel
+out/

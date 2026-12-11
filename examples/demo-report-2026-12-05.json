@@ -1,0 +1,1488 @@
+{
+  "wallet": "6awyHMshBGVjJ3ozdSJdyyDE1CTAXUwrpNMaRGMsb4sf",
+  "asOf": "2026-12-05",
+  "asOfUnix": 1796515199,
+  "transactionsRead": 300,
+  "truncated": true,
+  "attribution": "Data by Coingecko API",
+  "totals": {
+    "allUsd": "3102066.79",
+    "trustedUsd": "3092759.79",
+    "unpricedCount": 42
+  },
+  "holdings": [
+    {
+      "mint": "USDvUSpnhCr9yBgj3UyVrD239HRUv4RsHwH2FxsWuMk",
+      "symbol": "USDV",
+      "decimals": 6,
+      "balance": "2011066.405574",
+      "priceUsd": "0.99889176",
+      "valueUsd": "2008837.66",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/USDvUSpnhCr9yBgj3UyVrD239HRUv4RsHwH2FxsWuMk/market_chart/range"
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "decimals": 6,
+      "balance": "473874.225164",
+      "priceUsd": "0.99961022",
+      "valueUsd": "473689.52",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/market_chart/range"
+    },
+    {
+      "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
+      "symbol": "UMBRA",
+      "decimals": 6,
+      "balance": "573452.104071",
+      "priceUsd": "0.21992912",
+      "valueUsd": "126118.82",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta/market_chart/range"
+    },
+    {
+      "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
+      "symbol": "CRED",
+      "decimals": 6,
+      "balance": "173089.984844",
+      "priceUsd": "0.65158313",
+      "valueUsd": "112782.51",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta/market_chart/range"
+    },
+    {
+      "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+      "symbol": "AVICI",
+      "decimals": 6,
+      "balance": "515323.844041",
+      "priceUsd": "0.21738176",
+      "valueUsd": "112022.00",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta/market_chart/range"
+    },
+    {
+      "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+      "symbol": "SOLO",
+      "decimals": 6,
+      "balance": "216514.123701",
+      "priceUsd": "0.42621948",
+      "valueUsd": "92282.54",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta/market_chart/range"
+    },
+    {
+      "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+      "symbol": "META",
+      "decimals": 6,
+      "balance": "35586.808091",
+      "priceUsd": "1.78663618",
+      "valueUsd": "63580.68",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta/market_chart/range"
+    },
+    {
+      "mint": "CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta",
+      "symbol": "CARS",
+      "decimals": 6,
+      "balance": "183187.934708",
+      "priceUsd": "0.15898817",
+      "valueUsd": "29124.71",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/CARSsxWPkpQWvfyRBwfGMGvysJBHdHGfE46X5MNgmeta/market_chart/range"
+    },
+    {
+      "mint": "4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta",
+      "symbol": "RAWR",
+      "decimals": 6,
+      "balance": "599797.417851",
+      "priceUsd": "0.02806544",
+      "valueUsd": "16833.58",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/4K1m7gAMDKzrxQn68yuZAd767w57Fw7Ykw69dG3umeta/market_chart/range"
+    },
+    {
+      "mint": "LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta",
+      "symbol": "LOYAL",
+      "decimals": 6,
+      "balance": "159862.861847",
+      "priceUsd": "0.06575895",
+      "valueUsd": "10512.41",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/LYLikzBQtpa9ZgVrJsqYGQpR3cC1WMJrBHaXGrQmeta/market_chart/range"
+    },
+    {
+      "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+      "symbol": "ORE",
+      "decimals": 11,
+      "balance": "156.18827724485",
+      "priceUsd": "64.44373247",
+      "valueUsd": "10065.36",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp/market_chart/range"
+    },
+    {
+      "mint": "PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta",
+      "symbol": "PAYS",
+      "decimals": 6,
+      "balance": "199599.368744",
+      "priceUsd": "0.04346605",
+      "valueUsd": "8675.80",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "STALE_PRICE",
+          "detail": "Nearest price is 3 days from the requested date.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": "/coins/solana/contract/PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta/market_chart/range"
+    },
+    {
+      "mint": "omfgRBnxHsNJh6YeGbGAmWenNkenzsXyBXm3WDhmeta",
+      "symbol": "OMFG",
+      "decimals": 6,
+      "balance": "93203.855398",
+      "priceUsd": "0.08891968",
+      "valueUsd": "8287.66",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/omfgRBnxHsNJh6YeGbGAmWenNkenzsXyBXm3WDhmeta/market_chart/range"
+    },
+    {
+      "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+      "symbol": "MNDE",
+      "decimals": 9,
+      "balance": "463673.08170284",
+      "priceUsd": "0.01612107",
+      "valueUsd": "7474.91",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey/market_chart/range"
+    },
+    {
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "symbol": "JTO",
+      "decimals": 9,
+      "balance": "37709.123813524",
+      "priceUsd": "0.15681547",
+      "valueUsd": "5913.37",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL/market_chart/range"
+    },
+    {
+      "mint": "P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta",
+      "symbol": "P2P",
+      "decimals": 6,
+      "balance": "13411.826286",
+      "priceUsd": "0.3874709",
+      "valueUsd": "5196.69",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/P2PXup1ZvMpCDkJn3PQxtBYgxeCSfH39SFeurGSmeta/market_chart/range"
+    },
+    {
+      "mint": "LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta",
+      "symbol": "LASO",
+      "decimals": 6,
+      "balance": "43325.899426",
+      "priceUsd": "0.07066687",
+      "valueUsd": "3061.71",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/LASocYgQAo8GfypSjedNQgLft8y8DVGg1kSqR3smeta/market_chart/range"
+    },
+    {
+      "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+      "symbol": "SANC",
+      "decimals": 9,
+      "balance": "30257.678205427",
+      "priceUsd": "0.04742379",
+      "valueUsd": "1434.93",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu/market_chart/range"
+    },
+    {
+      "mint": "Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta",
+      "symbol": "FUTARDIO",
+      "decimals": 6,
+      "balance": "341110.103285",
+      "priceUsd": "0.00395338",
+      "valueUsd": "1348.54",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/Cbjr1Nvcay3QWDriyRKtokJ7V4PMknesGxeK8z7Zmeta/market_chart/range"
+    },
+    {
+      "mint": "CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta",
+      "symbol": "NECTAR",
+      "decimals": 6,
+      "balance": "172384.869149",
+      "priceUsd": "0.00627447",
+      "valueUsd": "1081.62",
+      "source": "pool",
+      "liquidityUsd": 37193.8039,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/CMFmrTNfNEYNnauug1mi2LMkghaVT3Sx6CxJ8xLcmeta/ohlcv/day"
+    },
+    {
+      "mint": "FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta",
+      "symbol": "ORDR",
+      "decimals": 6,
+      "balance": "111841.054905",
+      "priceUsd": "0.0046277",
+      "valueUsd": "517.57",
+      "source": "pool",
+      "liquidityUsd": 31443.8875,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/FgVcn25UXf4MoNf4coaz2o5xDGPK1goMbUBfyUgrmeta/ohlcv/day"
+    },
+    {
+      "mint": "SOL",
+      "symbol": "SOL",
+      "decimals": 9,
+      "balance": "7.773899475",
+      "priceUsd": "56.57452369",
+      "valueUsd": "439.80",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/market_chart/range"
+    },
+    {
+      "mint": "FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF",
+      "symbol": "FAF",
+      "decimals": 6,
+      "balance": "4552226.504398",
+      "priceUsd": "0.00007064",
+      "valueUsd": "321.58",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/FAFxVxnkzZHMCodkWyoccgUNgVScqMw2mhhQBYDFjFAF/market_chart/range"
+    },
+    {
+      "mint": "BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta",
+      "symbol": "KIMIA",
+      "decimals": 6,
+      "balance": "120028.514002",
+      "priceUsd": "0.00246983",
+      "valueUsd": "296.45",
+      "source": "pool",
+      "liquidityUsd": 16149.2675,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/BGLJaGukwopAFUaVC9iJNqMYEeKwRf3LK65NttPVmeta/ohlcv/day"
+    },
+    {
+      "mint": "Ds52CDgqdWbTWsua1hgT3AuSSy4FNx2Ezge1br3jQ14a",
+      "symbol": "ISLAND",
+      "decimals": 6,
+      "balance": "591301.333913",
+      "priceUsd": "0.00045883",
+      "valueUsd": "271.30",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/Ds52CDgqdWbTWsua1hgT3AuSSy4FNx2Ezge1br3jQ14a/market_chart/range"
+    },
+    {
+      "mint": "2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta",
+      "symbol": "DRAWUP",
+      "decimals": 6,
+      "balance": "99679.682745",
+      "priceUsd": "0.00262345",
+      "valueUsd": "261.50",
+      "source": "pool",
+      "liquidityUsd": 22084.8502,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/2HPNEWcxDDnLhdSmfsNPf6TC1byJXPNj6mczqY5ymeta/ohlcv/day"
+    },
+    {
+      "mint": "DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta",
+      "symbol": "GSIM",
+      "decimals": 6,
+      "balance": "170054.823894",
+      "priceUsd": "0.00148172",
+      "valueUsd": "251.97",
+      "source": "pool",
+      "liquidityUsd": 7782.8009,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $7,783 liquidity (limit $10,000).",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/DwCBrWrAGokHmysLL2XbY7TCZpbRH9QUAZxHnyWxmeta/ohlcv/day"
+    },
+    {
+      "mint": "BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta",
+      "symbol": "SAT",
+      "decimals": 6,
+      "balance": "25853.354118",
+      "priceUsd": "0.00929714",
+      "valueUsd": "240.36",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/BSwp4GjLnejXKqvmjueJmPXC7UZhNoF6RuMQJRpSmeta/market_chart/range"
+    },
+    {
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "symbol": "DRIFT",
+      "decimals": 6,
+      "balance": "30806.244648",
+      "priceUsd": "0.00648201",
+      "valueUsd": "199.69",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7/market_chart/range"
+    },
+    {
+      "mint": "5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta",
+      "symbol": "LFOWN",
+      "decimals": 6,
+      "balance": "154818.870857",
+      "priceUsd": "0.00102789",
+      "valueUsd": "159.14",
+      "source": "pool",
+      "liquidityUsd": 6290.6714,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $6,291 liquidity (limit $10,000).",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/5gDnzAC4EEFmTjFzFjHUXS7wx5Cdvi2NTKGZT61meta/ohlcv/day"
+    },
+    {
+      "mint": "GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta",
+      "symbol": "POKER",
+      "decimals": 6,
+      "balance": "21718.766734",
+      "priceUsd": "0.00670782",
+      "valueUsd": "145.69",
+      "source": "pool",
+      "liquidityUsd": 40473.0723,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/GYYCX5q47qDU7ctwCjZv7KKgW2L3788f4vtdR3Kjmeta/ohlcv/day"
+    },
+    {
+      "mint": "5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta",
+      "symbol": "SUPER",
+      "decimals": 6,
+      "balance": "372700.052606",
+      "priceUsd": "0.00037776",
+      "valueUsd": "140.79",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/5TbDn1dFEcUTJp69Fxnu5wbwNec6LmoK42Sr5mmNmeta/market_chart/range"
+    },
+    {
+      "mint": "5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta",
+      "symbol": "PREDICT",
+      "decimals": 6,
+      "balance": "210497.488855",
+      "priceUsd": "0.00063417",
+      "valueUsd": "133.49",
+      "source": "pool",
+      "liquidityUsd": 3842.7222,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $3,843 liquidity (limit $10,000).",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/5FtV5gisCyCqJHsiCne4pX2r6d2YPRF9Kcfx2DKvmeta/ohlcv/day"
+    },
+    {
+      "mint": "6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta",
+      "symbol": "ARL",
+      "decimals": 6,
+      "balance": "63961.938163",
+      "priceUsd": "0.0015764",
+      "valueUsd": "100.83",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/6JSXRGMH6wNiukuLi4x6rSHazJMQL51WGbzirXxsmeta/market_chart/range"
+    },
+    {
+      "mint": "2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta",
+      "symbol": "BASKET",
+      "decimals": 6,
+      "balance": "129876.389681",
+      "priceUsd": "0.0006657",
+      "valueUsd": "86.46",
+      "source": "pool",
+      "liquidityUsd": 1970.1042,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $1,970 liquidity (limit $10,000).",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/2rNBaMg5VAr1aMNCwAPdDZVgzzdTaNDebUnNqPFNmeta/ohlcv/day"
+    },
+    {
+      "mint": "E3yUqBNTZxV8ELvW99oRLC7z4ddbJqqR4NphwrMug9zu",
+      "symbol": "COAL",
+      "decimals": 11,
+      "balance": "7654.71166697507",
+      "priceUsd": "0.00796374",
+      "valueUsd": "60.96",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/E3yUqBNTZxV8ELvW99oRLC7z4ddbJqqR4NphwrMug9zu/market_chart/range"
+    },
+    {
+      "mint": "5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta",
+      "symbol": "KREW",
+      "decimals": 6,
+      "balance": "22433.98972",
+      "priceUsd": "0.00216162",
+      "valueUsd": "48.49",
+      "source": "pool",
+      "liquidityUsd": 11944.5685,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/5Xg5fq7PgLNafbgXYfpWNmPhYpkSMEAqb7SPeHNdmeta/ohlcv/day"
+    },
+    {
+      "mint": "JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta",
+      "symbol": "COPE",
+      "decimals": 6,
+      "balance": "7631.847772",
+      "priceUsd": "0.00633467",
+      "valueUsd": "48.35",
+      "source": "pool",
+      "liquidityUsd": 20058.9426,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/onchain/networks/solana/tokens/JCvQTE37BG4Ybn5nC7yWkFRpd2ACLaVyxM7KMM1mmeta/ohlcv/day"
+    },
+    {
+      "mint": "syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta",
+      "symbol": "GANG",
+      "decimals": 6,
+      "balance": "34970.592036",
+      "priceUsd": "0.00047258",
+      "valueUsd": "16.53",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [],
+      "endpoint": "/coins/solana/contract/syQqkspvb2PRr1meJ5pJDmhgxwc4hUou2TMjjrTmeta/market_chart/range"
+    },
+    {
+      "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "symbol": "NVDAX",
+      "decimals": 8,
+      "balance": "0.00379483",
+      "priceUsd": "133.63074591",
+      "valueUsd": "0.51",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/coins/solana/contract/Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh/market_chart/range"
+    },
+    {
+      "mint": "H9D6zuYzL35aZZV4MxRc3H5nAJb8M4kxK38HCUGypump",
+      "symbol": "MOIST",
+      "decimals": 6,
+      "balance": "10000",
+      "priceUsd": "0.00001394",
+      "valueUsd": "0.14",
+      "source": "pool",
+      "liquidityUsd": 7386.812,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $7,387 liquidity (limit $10,000).",
+          "blocksTrust": true
+        },
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/H9D6zuYzL35aZZV4MxRc3H5nAJb8M4kxK38HCUGypump/ohlcv/day"
+    },
+    {
+      "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+      "symbol": "ANTHROPIC",
+      "decimals": 9,
+      "balance": "0.001264341",
+      "priceUsd": "86.10174271",
+      "valueUsd": "0.11",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/coins/solana/contract/Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw/market_chart/range"
+    },
+    {
+      "mint": "8J5e2FPmBJ1subEUeVkELpeBZv9aYUrMmfHys7sREeXr",
+      "symbol": "CHEXBACCA",
+      "decimals": 6,
+      "balance": "5000",
+      "priceUsd": "0.0000107",
+      "valueUsd": "0.05",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/coins/solana/contract/8J5e2FPmBJ1subEUeVkELpeBZv9aYUrMmfHys7sREeXr/market_chart/range"
+    },
+    {
+      "mint": "zinc155BS4mSPk8GXQj4R5hkVDQXcW253pTYq5SGyfi",
+      "symbol": "ZINC",
+      "decimals": 9,
+      "balance": "0.25",
+      "priceUsd": "0.04986619",
+      "valueUsd": "0.01",
+      "source": "coin",
+      "liquidityUsd": null,
+      "trusted": true,
+      "flags": [
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/coins/solana/contract/zinc155BS4mSPk8GXQj4R5hkVDQXcW253pTYq5SGyfi/market_chart/range"
+    },
+    {
+      "mint": "B3nU3QZNY1fPL4qUWdEGfzxG25eeqNWxCWaBe528pump",
+      "symbol": "D3X",
+      "decimals": 6,
+      "balance": "1000",
+      "priceUsd": "0.00000866",
+      "valueUsd": "0.01",
+      "source": "pool",
+      "liquidityUsd": 4706.0745,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "THIN_LIQUIDITY",
+          "detail": "Priced from a pool with $4,706 liquidity (limit $10,000).",
+          "blocksTrust": true
+        },
+        {
+          "code": "DUST",
+          "detail": "Worth under $1.",
+          "blocksTrust": false
+        }
+      ],
+      "endpoint": "/onchain/networks/solana/tokens/B3nU3QZNY1fPL4qUWdEGfzxG25eeqNWxCWaBe528pump/ohlcv/day"
+    },
+    {
+      "mint": "2mjcV8CyK4w1vr47p78V3WyVVts1QjFvpo94gWWzUifh",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "7790.78204",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "2Y7Wh61aZdgnfxaB4ueBmu8C3KXyhjVBfzyiBTcXeDeC",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "29256.891475",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "31hoVYavdrwYVcbWoZtXpUvf84D5Zroqai2wSnkAmeta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "41446.554644",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "3k7Txeb1x6kJVgrdtEanFXz6ZfH37fPSR2bMq1gM9heR",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "1570.980005",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "3n6X4XRJHrkckqX21a5yJdSiGXXZo4MtEvVVsgSAmeta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "40998.467078",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "4aLjJawZZ7rHb1aLmGq6KnNqf39mW7Qsu1vuRTvTCqiH",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "36720.935186",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "4qeRy1oBAkpTVoLWYkRCaearcYFvpvramGQLkLmfZcDd",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "7109.456183",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "4Ueb677S8FVCH5ot5rrB6MFq5XsFgpQBgri1oNCnx6HW",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "1185.820538",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "6tSJq2sA4kdqEMy9WxgRPTYpdtAiC954quENGvj6meta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "25921.558857",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "6ysB4gbn6byAn9SRwMmkjBEFseK8cGneGBY1SZ4Cmeta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "9248.024713",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "7vmUFwmADQHBNB8LwpSAExxdMsxfUU3Kc7N8ZDPkbixi",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "27848.235425",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "7VziDAHWz15wJtMn5VYWMmicS7ufLPQVb6CMYc7xmhTR",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "7048.480443",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "7X6DYSHEJEFMEhJcL9t8YFv7YcJwKqNWwi3NAdJ3EDud",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "393118.500465",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "8rda42wYxnkADAEwq6CNSPk72CjmFhwF1n1RxxiiUZ61",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "50580.567992",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "8XaEjbnWERh9qwgEwM4BGmn4C95cmVoHtuy81A9ghD6D",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "36190.181165",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "95FUf6qxFVCAm9XagFZpBi4F1A2EUkxhDRCewosfZfGy",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "407.639129",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "95XVMy1tQcn4gsxu88JiCCw6k5oLJ74xhbAa7Gr3meta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "21571.904663",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "AUvYM8tdeY8TDJ9SMjRntDuYUuTG3S1TfqurZ9dqW4NM",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "47562.19431",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "AyWdN5TZLwc72STukKe62xN5DdMUQAi8EJJrq8KeeBLD",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "1666.092074",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "BtSbzUvx6TeY2UPcRcZaaK9LuymPQfEYNaYUqiFmjZvZ",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "278.587437",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "C5yXcUj9stvaW6cPTmmxWyCCjLxxCiJtYnwKGS129vGJ",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "8199.401502",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "CQKEvCLPyD3DHuLjncDBZZucENfbnQ3YjvZrvofwPKu7",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "7349.144241",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "Ctvgw4yfk9CHdCVPyHkuMkzuYDQD9tuFXGXHpNpdgTiW",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "39072.30246",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "CuFqF3YZhAx75emYSSm6ArUkiKZ8oipkoEJcHgUzrSx9",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "2198.534028",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "CykVcgvNUvay5KsAaGx1G3BR4kbWDtJcerEaZeJetGLe",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "5000000",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "DfXhF62rZowkpcrw4j4RN1Y41XwgYoAXHvxNiAJWwUBL",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "1000",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "EFBtsgcz1naP3QUPu2JCFrnTo87nJv9hof28nNnyQW8a",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "12538.654502",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "EmJXFEg22CsXt7gZcBTME2shA6gJ3BJyYZ5SGp1QNkm8",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "38930.267003",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "EXRt2UTFXSbnPFHTFX3LqaxiwjZ35vFv7N7PEY8W4LqS",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "1250",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "EyzgnBfHGe9hh169B8993muBVcoeURCnSgPbddBeSybo",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "9000",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "F1vYk6VERRasDhW1fq7aru3sTDNMH9q5d62RZvNypE7T",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "9370.040253",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "FeDBzydS44NbFfttqJbkit9Lq7U1JgUpMCXu2KP9HXXb",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "303.263159",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "Fsce3kKc7QLdQ1Lr9ahVPDRVYdRW4WdjcnsBeBXe2uHC",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "32502.288843",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "FUTURETnhzFApq2TiZiNbWLQDXMx4nWNpFtmvTf11pMy",
+      "symbol": null,
+      "decimals": 9,
+      "balance": "3054813.17",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "GBXKJSjyx76MbsooT8kCnjhPrDxkvWwscxXw2BBftdio",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "12781.068374",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "GCU4rpSTk2JavuTvYJGP6ah7RxEo5xaKrsRRfLwNkH45",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "572.11684",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "Gx7RVXdDfwJoZFDsomNmCkPyTMHxRsM4vzFobqQtRwrB",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "5369.113893",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "HFAXQMARWvmFbLgM9jiSoL9wKiTpg6HvRytmrqsoWfmJ",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "308.822185",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "JBqfRDVRdGNBJMm7WqJxgfbkn8CPrLxFaD257XA3gn8p",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "0.0025",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "peacht19cgREaeaXxeJBcKrSUnRMgqFxiJzKDz7vpLz",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "224661071.186066",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "qRaPyThJiikU9KfuTHqHy5GMp347FMd1RRfubKameta",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "25000000",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    },
+    {
+      "mint": "Xs4WAEZqMYbXDLiWMwfnArRvnDtpinPmP9HDLNWuXSX",
+      "symbol": null,
+      "decimals": 6,
+      "balance": "5000",
+      "priceUsd": null,
+      "valueUsd": null,
+      "source": null,
+      "liquidityUsd": null,
+      "trusted": false,
+      "flags": [
+        {
+          "code": "NO_PRICE",
+          "detail": "Coingecko returned no price for this token.",
+          "blocksTrust": true
+        }
+      ],
+      "endpoint": null
+    }
+  ],
+  "pnl": {
+    "realizedUsd": "-4.05",
+    "realizedDisposals": 3,
+    "unknownBasisDisposals": 0,
+    "shortfallMints": [],
+    "openLots": 388,
+    "unrealizedUsd": "-470077.17",
+    "unrealizedUnpriced": 45
+  },
+  "pnlStartsAt": "2026-11-07",
+  "fingerprint": {
+    "root": "c6396882a156a42ab14dbe4f1dc138eeae39734382db0df68ab04a3235e9e1b3",
+    "lineCount": 87
+  }
+}

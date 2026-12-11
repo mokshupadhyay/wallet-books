@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Books — report viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <h1 class="title">Wallet Books</h1>
+    <p class="subtitle">What a Solana wallet was worth on a date, and which prices can be trusted.</p>
+  </header>
+
+  <div class="controls">
+    <label class="btn ghost" for="file">Choose report.json</label>
+    <input id="file" type="file" accept="application/json,.json">
+    <button class="btn" id="sample" type="button">Load sample</button>
+    <span class="hint">or drop a report.json anywhere on this page</span>
+  </div>
+
+  <p class="status" id="status" role="status" aria-live="polite">No report loaded yet.</p>
+
+  <main id="report"></main>
+
+  <footer class="page-foot"><p>Data by Coingecko API</p></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
