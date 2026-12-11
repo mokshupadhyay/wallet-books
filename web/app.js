@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // app.ts
+  // web/app.ts
   var NA = "n/a";
   function el(tag, cls, text) {
     const node = document.createElement(tag);

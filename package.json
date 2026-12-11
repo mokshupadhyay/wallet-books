@@ -7,12 +7,19 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "books": "tsx src/cli.ts"
+    "books": "tsx src/cli.ts",
+    "verify": "tsx src/cli.ts verify",
+    "web:build": "npx -y esbuild web/app.ts --bundle --format=iife --target=es2022 --outfile=web/app.js",
+    "web:typecheck": "tsc -p web/tsconfig.json",
+    "check": "npm run typecheck && npm run web:typecheck && npm test"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
