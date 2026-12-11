@@ -1,3 +1,5 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { NATIVE_SOL, type LedgerEntry } from "./types.js";
 
 // Minimal shape of getTransaction (jsonParsed, maxSupportedTransactionVersion 0) that we read.
@@ -58,12 +60,16 @@ export interface RpcOptions {
   fetchImpl?: typeof fetch;
   maxAttempts?: number;
   sleep?: (ms: number) => Promise<void>;
+  /** Parsed transactions are kept here (a transaction never changes), so a rerun resumes instead of starting over. */
+  cacheDir?: string;
+  /** Parallel getTransaction readers. The public RPC rate-limits hard, so the default is low. */
+  concurrency?: number;
 }
 
 async function rpc<T>(o: RpcOptions, method: string, params: unknown[]): Promise<T> {
   const f = o.fetchImpl ?? fetch;
   const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const max = o.maxAttempts ?? 5;
+  const max = o.maxAttempts ?? 8;
   for (let attempt = 1; ; attempt++) {
     const res = await f(o.url, {
       method: "POST",
@@ -73,7 +79,7 @@ async function rpc<T>(o: RpcOptions, method: string, params: unknown[]): Promise
     // Public RPC rate-limits with 429; back off and retry. Other 4xx are permanent.
     if (res.status === 429 || res.status >= 500) {
       if (attempt >= max) throw new Error(`${method}: HTTP ${res.status} after ${attempt} attempts`);
-      const wait = Math.min(8000, 400 * 2 ** attempt) + Math.floor(Math.random() * 200);
+      const wait = Math.min(20_000, 500 * 2 ** attempt) + Math.floor(Math.random() * 300);
       await sleep(wait);
       continue;
     }
@@ -115,15 +121,21 @@ export async function fetchLedger(
   const queue = [...sigs];
   const worker = async () => {
     for (let sig = queue.shift(); sig !== undefined; sig = queue.shift()) {
-      const tx = await rpc<ParsedTx | null>(o, "getTransaction", [
-        sig,
-        { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 },
-      ]);
+      const file = o.cacheDir ? join(o.cacheDir, `${sig}.json`) : undefined;
+      let tx: ParsedTx | null;
+      if (file && existsSync(file)) tx = JSON.parse(readFileSync(file, "utf8")) as ParsedTx | null;
+      else {
+        tx = await rpc<ParsedTx | null>(o, "getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+        if (file) {
+          mkdirSync(o.cacheDir!, { recursive: true });
+          writeFileSync(file, JSON.stringify(tx));
+        }
+      }
       if (tx) entries.push(...parseTransaction(tx, wallet));
       o.onProgress?.(++done, sigs.length);
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all(Array.from({ length: Math.max(1, o.concurrency ?? 2) }, () => worker()));
   entries.sort((a, b) => a.time - b.time || a.slot - b.slot || a.signature.localeCompare(b.signature) || a.mint.localeCompare(b.mint));
   return { entries, signaturesSeen: sigs.length, truncated };
 }

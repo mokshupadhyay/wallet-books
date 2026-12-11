@@ -85,3 +85,27 @@ describe("fetchLedger", () => {
     expect(r.truncated).toBe(true);
   });
 });
+
+import { mkdtempSync as mkTmp } from "node:fs";
+import { tmpdir as tmpDir } from "node:os";
+import { join as joinPath } from "node:path";
+describe("resuming a read from the transaction cache", () => {
+  it("a second run reads the transactions from disk and makes no getTransaction call", async () => {
+    const W = "Wallet111111111111111111111111111111111111";
+    const tx = { slot: 5, blockTime: 1000, transaction: { signatures: ["sigA"], message: { accountKeys: [W] } }, meta: { err: null, preBalances: [5], postBalances: [9] } };
+    let txCalls = 0;
+    const fetchImpl = (async (_u: unknown, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body)) as { method: string };
+      if (body.method === "getTransaction") txCalls++;
+      const result = body.method === "getSignaturesForAddress" ? [{ signature: "sigA" }] : tx;
+      return new Response(JSON.stringify({ result }), { status: 200 });
+    }) as typeof fetch;
+    const cacheDir = mkTmp(joinPath(tmpDir(), "sol-"));
+    const o = { url: "http://x", fetchImpl, cacheDir, sleep: async () => {} };
+    const a = await fetchLedger(W, o);
+    const b = await fetchLedger(W, o);
+    expect(txCalls).toBe(1);
+    expect(b.entries).toEqual(a.entries);
+    expect(a.entries[0]!.delta).toBe(4n);
+  });
+});
