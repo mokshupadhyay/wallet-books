@@ -15,7 +15,11 @@
   function group(raw) {
     const negative = raw.charAt(0) === "-";
     const [whole, fraction] = (negative ? raw.slice(1) : raw).split(".");
-    const digits = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    let digits = whole;
+    if (whole.length <= 40) {
+      digits = "";
+      for (let i = 0; i < whole.length; i++) digits += (i > 0 && (whole.length - i) % 3 === 0 ? "," : "") + whole.charAt(i);
+    }
     return (negative ? "-" : "") + digits + (fraction === void 0 ? "" : "." + fraction);
   }
   function usd(v) {

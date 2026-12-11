@@ -13,6 +13,11 @@ describe("Markdown statement", () => {
     expect(cell("<img src=x onerror=alert(1)>")).not.toMatch(/(^|[^\\])[<>]/); // every < and > is escaped
     expect(cell("")).toBe("n/a");
   });
+  it("does not let a token name turn into a clickable link", () => {
+    expect(cell("http://evil.io")).not.toContain("http://");
+    expect(cell("www.evil.io")).not.toMatch(/(^|[^\\])www\./i);
+    expect(cell("a@evil.io")).toContain("\\@");
+  });
   it("carries the totals, the needs-a-check list, the attribution and the fingerprint", () => {
     const md = toMarkdown(demo);
     expect(md).toContain(`Trusted value | $${demo.totals.trustedUsd}`);
@@ -30,6 +35,15 @@ describe("Markdown statement", () => {
 });
 
 describe("verify: compareReports", () => {
+  it("is not fooled by a holding edited without fixing the fingerprint, or by edited totals", () => {
+    const edited = structuredClone(demo);
+    edited.holdings[0]!.valueUsd = "1.00"; // fingerprint.root left alone
+    edited.totals.trustedUsd = "1.00";
+    const r = compareReports(edited, structuredClone(demo));
+    expect(r.same).toBe(false);
+    expect(r.differences.map((d) => d.what).join("|")).toMatch(/was edited/);
+    expect(r.differences.map((d) => d.what).join("|")).toMatch(/totals\.trustedUsd/);
+  });
   it("is the same for identical reports", () => {
     expect(compareReports(demo, structuredClone(demo))).toEqual({ same: true, differences: [] });
   });

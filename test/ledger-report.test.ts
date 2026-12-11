@@ -8,7 +8,7 @@ const DAY = 86_400;
 const asOf = endOfDayUtc("2026-12-05");
 const day = Math.floor(asOf / DAY) * DAY;
 const MINT = "ListedMint1111111111111111111111111111111111";
-const POOL = "PoolMint11111111111111111111111111111111111";
+const POOL = "PondMint111111111111111111111111111111111111";
 
 /** A stand-in for the Coingecko client that returns the given series. */
 const cgWith = (routes: Record<string, unknown>) => ({ get: async (path: string) => routes[path] }) as never;
@@ -112,5 +112,31 @@ describe("report: transactions, balance proof and reconciliation", () => {
     expect(r.reconciliation.rowsSumUsd).toBe("5.00");
     expect(r.reconciliation.totalUsd).toBe("5.00");
     expect(r.reconciliation.differenceUsd).toBe("0.00");
+  });
+});
+
+describe("pricing refuses unsafe inputs", () => {
+  const GOOD = "ListedMint1111111111111111111111111111111111";
+  const one = (mint: string) => [{ signature: "a", slot: 1, time: day, mint, delta: 1n, decimals: 0 }];
+
+  it("never puts a mint that is not a base58 address into a request path", async () => {
+    const seen: string[] = [];
+    const cg = { get: async (path: string) => { seen.push(path); return undefined; } } as never;
+    const p = await buildPricing(cg, one("X/../../coins/bitcoin?a=1#"), asOf);
+    expect(seen).toEqual([]);
+    expect(p.unpriced).toEqual(["X/../../coins/bitcoin?a=1#"]);
+  });
+  it("treats a price too small for the 1e12 scale as no price, not as $0 and trusted", async () => {
+    const cg = cgWith({ [`/coins/solana/contract/${GOOD}`]: { symbol: "t" }, [`/coins/solana/contract/${GOOD}/market_chart/range`]: { prices: [[day * 1000, 4e-13]] } });
+    const p = await buildPricing(cg, one(GOOD), asOf);
+    expect(p.lookup(GOOD, asOf)).toBeUndefined();
+  });
+  it("drops a daily candle whose high or low is missing, so the spike check cannot fail open", async () => {
+    const cg = cgWith({
+      [`/onchain/networks/solana/tokens/${GOOD}/pools`]: { data: [{ attributes: { address: "P", reserve_in_usd: "50000", name: "A / SOL" } }] },
+      [`/onchain/networks/solana/tokens/${GOOD}/ohlcv/day`]: { data: { attributes: { ohlcv_list: [[day, 1, 9, 0, 5, 1], [day - DAY, 1, null, 1, 1, 1]] } } },
+    });
+    const p = await buildPricing(cg, one(GOOD), asOf);
+    expect(p.lookup(GOOD, asOf)).toBeUndefined();
   });
 });

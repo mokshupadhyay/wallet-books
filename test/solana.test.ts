@@ -78,7 +78,7 @@ describe("fetchLedger", () => {
       if (method === "getSignaturesForAddress") {
         return reply(Array.from({ length: params[1].limit }, (_, i) => ({ signature: `s${i}` })));
       }
-      return reply(tx());
+      return reply(tx({ transaction: { signatures: [params[0] as unknown as string], message: { accountKeys: [{ pubkey: "Other" }, { pubkey: W }] } } })); // a real node answers with the signature it was asked for
     }) as unknown as typeof fetch;
     const r = await fetchLedger(W, { url: "x", fetchImpl, maxTransactions: 5, sleep: async () => {} });
     expect(r.signaturesSeen).toBe(5);
@@ -86,7 +86,7 @@ describe("fetchLedger", () => {
   });
 });
 
-import { mkdtempSync as mkTmp } from "node:fs";
+import { existsSync, mkdtempSync as mkTmp, writeFileSync } from "node:fs";
 import { tmpdir as tmpDir } from "node:os";
 import { join as joinPath } from "node:path";
 describe("resuming a read from the transaction cache", () => {
@@ -126,5 +126,38 @@ describe("a stubborn rate limit", () => {
     expect(r.entries).toHaveLength(1);
     expect(slept).toContain(30_000);
     await expect(fetchLedger(W, { url: "http://x", fetchImpl: mk(true), sleep, maxAttempts: 2 })).rejects.toThrow(/still rate-limited/);
+  });
+});
+
+describe("hostile or broken RPC answers", () => {
+  const Wl = "Wallet111111111111111111111111111111111111";
+  const mkTx = (sig: string) => ({ slot: 5, blockTime: 1000, transaction: { signatures: [sig], message: { accountKeys: [Wl] } }, meta: { err: null, preBalances: [5], postBalances: [9] } });
+  const node = (sigs: string[], txFor: (sig: string) => unknown) => (async (_u: unknown, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body)) as { method: string; params: unknown[] };
+    const result = body.method === "getSignaturesForAddress" ? sigs.map((signature) => ({ signature })) : txFor(String(body.params[0]));
+    return new Response(JSON.stringify({ result }), { status: 200 });
+  }) as typeof fetch;
+
+  it("refuses a signature that could leave the cache folder", async () => {
+    const cacheDir = mkTmp(joinPath(tmpDir(), "sol-"));
+    await expect(fetchLedger(Wl, { url: "http://x", fetchImpl: node(["../../escape"], mkTx), cacheDir, sleep: async () => {} })).rejects.toThrow(/unexpected characters/);
+  });
+  it("does not trust a cache file that holds a different transaction, and reads the node again", async () => {
+    const cacheDir = mkTmp(joinPath(tmpDir(), "sol-"));
+    writeFileSync(joinPath(cacheDir, "sigGood.json"), JSON.stringify(mkTx("sigOther")));
+    let calls = 0;
+    const r = await fetchLedger(Wl, { url: "http://x", fetchImpl: node(["sigGood"], (s) => { calls++; return mkTx(s); }), cacheDir, sleep: async () => {} });
+    expect(calls).toBe(1);
+    expect(r.entries[0]!.signature).toBe("sigGood");
+  });
+  it("stops, and caches nothing, when the node has no copy of a transaction (a ledger with a hole is never returned)", async () => {
+    const cacheDir = mkTmp(joinPath(tmpDir(), "sol-"));
+    await expect(fetchLedger(Wl, { url: "http://x", fetchImpl: node(["sigGone"], () => null), cacheDir, sleep: async () => {} })).rejects.toThrow(/no usable copy/);
+    expect(existsSync(joinPath(cacheDir, "sigGone.json"))).toBe(false);
+  });
+  it("fails clearly on a non-numeric token amount or absurd decimals instead of crashing in BigInt", () => {
+    const bad = (amount: string, decimals: number) => ({ slot: 1, blockTime: 1, transaction: { signatures: ["s"], message: { accountKeys: [Wl] } }, meta: { err: null, preBalances: [1], postBalances: [1], postTokenBalances: [{ accountIndex: 1, mint: "M", owner: Wl, uiTokenAmount: { amount, decimals } }] } }) as ParsedTx;
+    expect(() => parseTransaction(bad("abc", 6), Wl)).toThrow(/unexpected token amount/);
+    expect(() => parseTransaction(bad("5", 1_000_000_000), Wl)).toThrow(/unexpected token decimals/);
   });
 });

@@ -35,7 +35,12 @@ const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 function group(raw: string): string {
   const negative = raw.charAt(0) === "-";
   const [whole, fraction] = (negative ? raw.slice(1) : raw).split(".");
-  const digits = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  // Linear on purpose: a hostile report can hold a huge digit string, and a regex here once took seconds on it.
+  let digits = whole;
+  if (whole.length <= 40) {
+    digits = "";
+    for (let i = 0; i < whole.length; i++) digits += (i > 0 && (whole.length - i) % 3 === 0 ? "," : "") + whole.charAt(i);
+  }
   return (negative ? "-" : "") + digits + (fraction === undefined ? "" : "." + fraction);
 }
 

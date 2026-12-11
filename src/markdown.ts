@@ -4,7 +4,8 @@ import type { Report } from "./run.js";
 /** Report text is untrusted (token names come from outside), so every cell is made safe for a Markdown table and link. */
 export function cell(s: string | null | undefined): string {
   if (s === null || s === undefined || s === "") return "n/a";
-  return s.replace(/\r?\n/g, " ").replace(/[\\`*_{}\[\]()<>#+|!~]/g, (c) => `\\${c}`);
+  // ":" and "@" and "www." are escaped too, so a token called "http://evil.io" cannot become a clickable link.
+  return s.replace(/\r?\n/g, " ").replace(/www\./gi, (m) => `${m.slice(0, 3)}\\.`).replace(/[\\`*_{}\[\]()<>#+|!~:@]/g, (c) => `\\${c}`);
 }
 const usd = (v: string | null): string => (v === null ? "n/a" : v.startsWith("-") ? `-$${v.slice(1)}` : `$${v}`);
 const short = (s: string): string => (s.length > 12 ? `${s.slice(0, 6)}...${s.slice(-4)}` : s);

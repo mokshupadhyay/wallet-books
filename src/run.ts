@@ -1,6 +1,7 @@
 import { anchoredBalances, checkContinuity, computePnL, laterChanges, openingEntries, sortEntries, valueWallet } from "./books.js";
 import type { Coingecko } from "./coingecko.js";
 import { buildPricing } from "./pricing.js";
+import { fingerprint } from "./fingerprint.js";
 import { buildReport, endOfDayUtc } from "./report.js";
 import { fetchCurrentBalances, fetchLedger } from "./solana.js";
 
@@ -56,7 +57,10 @@ export type Report = Awaited<ReturnType<typeof runBooks>>;
 
 export interface Difference { mint: string; what: string }
 
-/** Compare a saved report with a fresh one for the same wallet and date. Same fingerprint means the same balances, prices and flags. */
+/**
+ * Compare a saved report with a fresh one for the same wallet and date. The saved report's own fingerprint is recomputed from its
+ * holdings first, so editing a holding without fixing the fingerprint is caught; the totals are compared too.
+ */
 export function compareReports(saved: Report, fresh: Report): { same: boolean; differences: Difference[] } {
   const differences: Difference[] = [];
   const old = new Map(saved.holdings.map((h) => [h.mint, h]));
@@ -67,5 +71,8 @@ export function compareReports(saved: Report, fresh: Report): { same: boolean; d
     for (const k of ["balance", "priceUsd", "valueUsd", "trusted"] as const) if (h[k] !== n[k]) differences.push({ mint, what: `${k}: ${String(h[k])} -> ${String(n[k])}` });
   }
   for (const mint of now.keys()) if (!old.has(mint)) differences.push({ mint, what: "in the fresh report, not in the saved one" });
-  return { same: saved.fingerprint.root === fresh.fingerprint.root, differences };
+  const recomputed = fingerprint(saved.holdings).root;
+  if (recomputed !== saved.fingerprint.root) differences.push({ mint: "-", what: "the saved report's holdings do not match its own fingerprint: the file was edited" });
+  for (const k of ["allUsd", "trustedUsd", "unpricedCount"] as const) if (saved.totals[k] !== fresh.totals[k]) differences.push({ mint: "-", what: `totals.${k}: ${String(saved.totals[k])} -> ${String(fresh.totals[k])}` });
+  return { same: differences.length === 0 && recomputed === fresh.fingerprint.root, differences };
 }

@@ -6,6 +6,7 @@ export interface FlagOptions {
   maxPriceAgeSec: number; // price older than this at the as-of date is stale
   spikeRatio: number; // day high / day low above this means the day price is unreliable
   dustUsd: bigint; // scaled USD; below this the holding is noise
+  maxShareOfPool: number; // a holding worth more than this share of its pool's liquidity could not be sold at the quoted price
 }
 
 export const DEFAULT_FLAG_OPTIONS: FlagOptions = {
@@ -13,6 +14,7 @@ export const DEFAULT_FLAG_OPTIONS: FlagOptions = {
   maxPriceAgeSec: 2 * 86_400,
   spikeRatio: 3,
   dustUsd: pow10(USD_SCALE), // $1
+  maxShareOfPool: 0.1,
 };
 
 export function flagsFor(
@@ -24,8 +26,8 @@ export function flagsFor(
   if (input.balance < 0n) {
     flags.push({
       code: "INCOMPLETE_HISTORY",
-      detail: "Balance is negative: the wallet history read here starts after earlier acquisitions.",
-      blocksTrust: false,
+      detail: "Balance is negative: the history read here is inconsistent, so this balance cannot be trusted.",
+      blocksTrust: true,
     });
   }
   if (!price) {
@@ -39,6 +41,16 @@ export function flagsFor(
       detail: `Priced from a pool with ${have} liquidity (limit $${opts.minLiquidityUsd.toLocaleString("en-US")}).`,
       blocksTrust: true,
     });
+  }
+  if (price.source === "pool" && price.liquidityUsd !== undefined && price.liquidityUsd > 0 && valueUsd !== undefined) {
+    const share = Number(valueUsd / pow10(USD_SCALE - 6)) / 1e6 / price.liquidityUsd;
+    if (share > opts.maxShareOfPool) {
+      flags.push({
+        code: "LARGE_VS_POOL",
+        detail: `The holding is ${(share * 100).toFixed(0)}% of the pool's liquidity (limit ${Math.round(opts.maxShareOfPool * 100)}%): selling it would move the price a lot.`,
+        blocksTrust: true,
+      });
+    }
   }
   const age = Math.abs(asOf - price.time);
   if (age > opts.maxPriceAgeSec) {

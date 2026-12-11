@@ -12,10 +12,13 @@ interface PoolsResp { data?: Array<{ attributes?: { address?: string; reserve_in
 interface OhlcvResp { data?: { attributes?: { ohlcv_list?: Array<[number, number, number, number, number, number]> } } }
 
 const DAY = 86_400;
-const ok = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;
+// A price must survive the 1e12 scaling with under 1% error (so at least 1e-10) and stay far below what toFixed can write (1e21).
+const ok = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 1e-10 && n < 1e15;
+const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 async function coinSeries(cg: Coingecko, mint: string, from: number, to: number): Promise<{ series?: Series; symbol?: string }> {
   const native = mint === NATIVE_SOL;
+  if (!native && !MINT.test(mint)) return {}; // mints come from the RPC node: never put anything else into a request path
   const infoPath = native ? "/coins/solana" : `/coins/solana/contract/${mint}`;
   const info = await cg.get<CoinInfo>(infoPath, native ? { localization: "false", tickers: "false", market_data: "false", community_data: "false", developer_data: "false" } : {});
   if (!info) return {};
@@ -27,6 +30,7 @@ async function coinSeries(cg: Coingecko, mint: string, from: number, to: number)
 }
 
 async function poolSeries(cg: Coingecko, mint: string, asOf: number): Promise<{ series?: Series; symbol?: string }> {
+  if (!MINT.test(mint)) return {};
   const poolsPath = `/onchain/networks/solana/tokens/${mint}/pools`;
   const pools = await cg.get<PoolsResp>(poolsPath, { page: 1 });
   const listed = (pools?.data ?? []).map((p) => p.attributes).filter((a): a is NonNullable<typeof a> => !!a?.address);
@@ -35,7 +39,7 @@ async function poolSeries(cg: Coingecko, mint: string, asOf: number): Promise<{ 
   const best = [...listed].sort((a, b) => Number(b.reserve_in_usd ?? 0) - Number(a.reserve_in_usd ?? 0))[0]!;
   const path = `/onchain/networks/solana/tokens/${mint}/ohlcv/day`;
   const res = await cg.get<OhlcvResp>(path, { limit: 120, before_timestamp: asOf + 1, currency: "usd" });
-  const points = (res?.data?.attributes?.ohlcv_list ?? []).filter((c) => ok(c[4])).map((c) => ({ t: c[0], price: c[4], ...(ok(c[1]) ? { open: c[1] } : {}), high: c[2], low: c[3] }));
+  const points = (res?.data?.attributes?.ohlcv_list ?? []).filter((c) => ok(c[4]) && ok(c[2]) && ok(c[3])).map((c) => ({ t: c[0], price: c[4], ...(ok(c[1]) ? { open: c[1] } : {}), high: c[2], low: c[3] }));
   if (!points.length) return {};
   const reserve = Number(best.reserve_in_usd);
   const symbol = best.name?.split("/")[0]?.trim().toUpperCase();

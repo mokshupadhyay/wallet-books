@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { balancesAt, computePnL, valueWallet } from "../src/books.js";
+import { flagsFor } from "../src/flags.js";
 import { decimalToScaled } from "../src/money.js";
 import type { LedgerEntry, PriceLookup, PricePoint } from "../src/types.js";
 
@@ -144,5 +145,19 @@ describe("computePnL (FIFO)", () => {
       expect(bal).toBe(held);
       expect(p.openLots > 0 || bal === 0n).toBe(true);
     }
+  });
+});
+
+describe("flags that must block trust", () => {
+  it("a negative balance is not trusted", () => {
+    const f = flagsFor({ balance: -5n, price: { mint: "M", time: 100, priceUsd: 1_000_000_000_000n, source: "coin", endpoint: "/x" }, valueUsd: -5n, asOf: 100 });
+    expect(f.find((x) => x.code === "INCOMPLETE_HISTORY")!.blocksTrust).toBe(true);
+  });
+  it("a holding that is a big share of its pool is not trusted, because it could not be sold at that price", () => {
+    const price = { mint: "M", time: 100, priceUsd: 1_000_000_000_000n, source: "pool" as const, endpoint: "/x", liquidityUsd: 20_000 };
+    const big = flagsFor({ balance: 5_000n, price, valueUsd: 5_000n * 1_000_000_000_000n, asOf: 100 });
+    expect(big.map((x) => x.code)).toContain("LARGE_VS_POOL");
+    const small = flagsFor({ balance: 500n, price, valueUsd: 500n * 1_000_000_000_000n, asOf: 100 });
+    expect(small.map((x) => x.code)).not.toContain("LARGE_VS_POOL");
   });
 });

@@ -22,6 +22,13 @@ interface TokenBalance {
   uiTokenAmount: { amount: string; decimals: number };
 }
 
+/** A signature is letters and digits only (base58): it becomes a file name, so no path characters may get through. */
+const SAFE_SIGNATURE = /^[A-Za-z0-9]{1,100}$/;
+const big = (v: string | number | undefined, what: string): bigint => {
+  if (v === undefined || !/^\d{1,40}$/.test(String(v))) throw new Error(`unexpected ${what} from the RPC node`);
+  return BigInt(v);
+};
+
 const keyOf = (k: string | { pubkey: string }): string => (typeof k === "string" ? k : k.pubkey);
 
 /** Balance changes of `wallet` in one transaction: SOL (lamports, fee included) plus each token it owns. */
@@ -42,9 +49,11 @@ export function parseTransaction(tx: ParsedTx, wallet: string): LedgerEntry[] {
   const add = (list: TokenBalance[] | undefined, sign: 1n | -1n) => {
     for (const b of list ?? []) {
       if (b.owner !== wallet) continue;
+      if (!Number.isInteger(b.uiTokenAmount.decimals) || b.uiTokenAmount.decimals < 0 || b.uiTokenAmount.decimals > 30) throw new Error("unexpected token decimals from the RPC node");
       const cur = sums.get(b.mint) ?? { delta: 0n, decimals: b.uiTokenAmount.decimals, post: 0n };
-      cur.delta += sign * BigInt(b.uiTokenAmount.amount);
-      if (sign === 1n) cur.post += BigInt(b.uiTokenAmount.amount);
+      const amount = big(b.uiTokenAmount.amount, "token amount");
+      cur.delta += sign * amount;
+      if (sign === 1n) cur.post += amount;
       sums.set(b.mint, cur);
     }
   };
@@ -121,17 +130,24 @@ export async function fetchLedger(
   let done = 0;
   const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const readOne = async (sig: string) => {
+    if (!SAFE_SIGNATURE.test(sig)) throw new Error("the RPC node returned a transaction signature with unexpected characters");
     const file = o.cacheDir ? join(o.cacheDir, `${sig}.json`) : undefined;
-    let tx: ParsedTx | null;
-    if (file && existsSync(file)) tx = JSON.parse(readFileSync(file, "utf8")) as ParsedTx | null;
-    else {
+    let tx: ParsedTx | null = null;
+    if (file && existsSync(file)) {
+      const cached = JSON.parse(readFileSync(file, "utf8")) as ParsedTx | null;
+      // A cache file is only trusted if it really is that transaction; anything else is read again from the node.
+      if (cached && cached.transaction?.signatures?.[0] === sig) tx = cached;
+    }
+    if (!tx) {
       tx = await rpc<ParsedTx | null>(o, "getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+      // A node that no longer has the transaction must stop the run: dropping it would leave a hole in the ledger. Nothing is cached.
+      if (!tx || tx.transaction?.signatures?.[0] !== sig) throw new Error(`getTransaction: the node has no usable copy of ${sig.slice(0, 12)}... (history pruned or node behind). Set SOLANA_RPC_URL to a node with full history.`);
       if (file) {
         mkdirSync(o.cacheDir!, { recursive: true });
         writeFileSync(file, JSON.stringify(tx));
       }
     }
-    if (tx) entries.push(...parseTransaction(tx, wallet));
+    entries.push(...parseTransaction(tx, wallet));
     o.onProgress?.(++done, sigs.length);
   };
   // One stubborn rate limit must not end the run: park the transaction, cool down, try again. A ledger with a hole in it is never returned.

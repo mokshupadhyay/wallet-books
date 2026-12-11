@@ -38,6 +38,7 @@ export type FlagCode =
   | "STALE_PRICE"
   | "PRICE_SPIKE"
   | "DUST"
+  | "LARGE_VS_POOL"
   | "INCOMPLETE_HISTORY";
 
 export interface Flag {

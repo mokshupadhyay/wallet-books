@@ -53,7 +53,7 @@ describe("Coingecko client", () => {
   it("refuses an empty key", () => { expect(() => new Coingecko({ apiKey: "" })).toThrow(/empty/); });
 });
 
-const SOL = "SOL", LISTED = "ListedMint1111111111111111111111111111111111", THIN = "ThinPoolMint111111111111111111111111111111111", GHOST = "NoPriceMint11111111111111111111111111111111";
+const SOL = "SOL", LISTED = "ListedMint1111111111111111111111111111111111", THIN = "ThinPondMint11111111111111111111111111111111", GHOST = "NoPriceMint11111111111111111111111111111111";
 const entry = (mint: string, delta: bigint, decimals: number, time: number): LedgerEntry => ({ signature: `s${mint.slice(0, 4)}${time}`, slot: time, time, mint, delta, decimals });
 const ledger = [entry(SOL, 2_000_000_000n, 9, asOf - 3 * DAY), entry(LISTED, 5_000_000n, 6, asOf - 3 * DAY), entry(THIN, 1_000_000_000n, 9, asOf - 3 * DAY), entry(GHOST, 7n, 0, asOf - 3 * DAY)];
 
