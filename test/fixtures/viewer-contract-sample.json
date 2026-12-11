@@ -1,0 +1,61 @@
+{
+  "wallet": "SAMPLEwallet1111111111111111111111111111111",
+  "asOf": "2026-12-01",
+  "asOfUnix": 1796083200,
+  "transactionsRead": 212,
+  "truncated": false,
+  "attribution": "Data by Coingecko API",
+  "totals": { "allUsd": "1523.40", "trustedUsd": "1012.35", "unpricedCount": 1 },
+  "holdings": [
+    {
+      "mint": "SOL", "symbol": "SOL", "decimals": 9, "balance": "6.25",
+      "priceUsd": "162.4", "valueUsd": "1015.00", "source": "coin",
+      "liquidityUsd": null, "trusted": true, "flags": [],
+      "endpoint": "/coins/solana/market_chart/range"
+    },
+    {
+      "mint": "MINTusdcSAMPLE", "symbol": "USDC", "decimals": 6, "balance": "0.35",
+      "priceUsd": "1.0", "valueUsd": "0.35", "source": "coin",
+      "liquidityUsd": null, "trusted": true,
+      "flags": [{ "code": "DUST", "detail": "Worth under $1.", "blocksTrust": false }],
+      "endpoint": "/coins/usd-coin/market_chart/range"
+    },
+    {
+      "mint": "MINTfrogSAMPLE", "symbol": "FROG", "decimals": 6, "balance": "250000",
+      "priceUsd": "0.002", "valueUsd": "500.00", "source": "pool",
+      "liquidityUsd": 1800, "trusted": false,
+      "flags": [
+        { "code": "THIN_LIQUIDITY", "detail": "Priced from a pool with $1,800 liquidity (limit $10,000).", "blocksTrust": true },
+        { "code": "PRICE_SPIKE", "detail": "Price moved 4.2x within the day, so one daily price is not reliable.", "blocksTrust": true }
+      ],
+      "endpoint": "/onchain/networks/solana/pools/POOLSAMPLE/ohlcv/day"
+    },
+    {
+      "mint": "MINTghostSAMPLE", "symbol": null, "decimals": 9, "balance": "42000",
+      "priceUsd": null, "valueUsd": null, "source": null,
+      "liquidityUsd": null, "trusted": false,
+      "flags": [{ "code": "NO_PRICE", "detail": "Coingecko returned no price for this token.", "blocksTrust": true }],
+      "endpoint": null
+    },
+    {
+      "mint": "MINToldSAMPLE", "symbol": "OLD", "decimals": 6, "balance": "8",
+      "priceUsd": "1.05", "valueUsd": "8.40", "source": "coin",
+      "liquidityUsd": null, "trusted": false,
+      "flags": [{ "code": "STALE_PRICE", "detail": "Nearest price is 6 days from the requested date.", "blocksTrust": true }],
+      "endpoint": "/coins/old/market_chart/range"
+    }
+  ],
+  "pnl": {
+    "realizedUsd": "-12.50",
+    "realizedDisposals": 7,
+    "unknownBasisDisposals": 2,
+    "shortfallMints": [],
+    "openLots": 9,
+    "unrealizedUsd": "230.10",
+    "unrealizedUnpriced": 3
+  },
+  "fingerprint": {
+    "root": "9f2c1d0a7b6e4c3d8a5f10b2e7d94c61a3b8f5e0d2c7a4b9e1f6038d5a2c7b41",
+    "lineCount": 5
+  }
+}

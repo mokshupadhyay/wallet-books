@@ -89,7 +89,7 @@ describe("pricing and the report", () => {
     const p = await buildPricing(cg, ledger, asOf);
     const v = valueWallet(ledger, asOf, p.lookup, p.symbols);
     const r = buildReport({ wallet: "W", asOfDate: "2026-12-05", asOf, transactionsRead: 4, truncated: false, valuation: v, pnl: computePnL(ledger, asOf, p.lookup) });
-    const sample = JSON.parse(readFileSync(join(import.meta.dirname, "../../wallet-books-ui/sample-report.json"), "utf8"));
+    const sample = JSON.parse(readFileSync(join(import.meta.dirname, "fixtures/viewer-contract-sample.json"), "utf8"));
     // The viewer reads every key of the sample; the report may carry more (ledger, proofs), never fewer.
     for (const k of Object.keys(sample)) expect(Object.keys(r)).toContain(k);
     for (const k of Object.keys(sample.holdings[0])) expect(Object.keys(r.holdings[0]!)).toContain(k);
