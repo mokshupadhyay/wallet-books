@@ -6,7 +6,7 @@
 
 [Powered by Coingecko API](https://www.coingecko.com/en/api/). Pool prices: [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com). Built for the Long Tail hackathon (Superteam Earn, Coingecko API, Solana).
 
-- Demo (no sign-in): **TODO after deploy**
+- Demo (no sign-in): https://wallet-books.vercel.app
 - Video (3 minutes or less): **TODO after upload**
 
 ## The problem, in one case
@@ -15,7 +15,7 @@ A treasurer is asked "what was our wallet worth on 5 December?" Most tools answe
 
 ## 2-minute judge tour
 
-1. Open the demo. It loads a real report for a public DAO vault on 5 Dec 2026 (owner not confirmed; it is a public address).
+1. Open the demo (https://wallet-books.vercel.app). It loads a real report for a public DAO vault on 5 Dec 2026 (owner not confirmed; it is a public address).
 2. Read the two totals at the top. Then **Needs a check**: PAYS is worth $8,675.80 on a price from 2 Dec, three days before the date.
 3. Click the **PAYS** row: endpoint, price time, a balance proof ("on chain now X, minus changes since Y, equals Z on this date"), a link to the token.
 4. Scroll to **Transactions** (175 up to the date, 109 after it) and **Ledger check** at the top: 477 links, 0 breaks.
