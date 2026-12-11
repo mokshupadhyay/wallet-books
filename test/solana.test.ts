@@ -109,3 +109,22 @@ describe("resuming a read from the transaction cache", () => {
     expect(a.entries[0]!.delta).toBe(4n);
   });
 });
+
+describe("a stubborn rate limit", () => {
+  it("parks the transaction, cools down and finishes, and never returns a ledger with a hole", async () => {
+    const W = "Wallet111111111111111111111111111111111111";
+    const tx = { slot: 5, blockTime: 1000, transaction: { signatures: ["sigA"], message: { accountKeys: [W] } }, meta: { err: null, preBalances: [5], postBalances: [9] } };
+    let fails = 3; const slept: number[] = [];
+    const mk = (always: boolean) => (async (_u: unknown, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body)) as { method: string };
+      if (body.method === "getSignaturesForAddress") return new Response(JSON.stringify({ result: [{ signature: "sigA" }] }), { status: 200 });
+      if (always || fails-- > 0) return new Response("{}", { status: 429 });
+      return new Response(JSON.stringify({ result: tx }), { status: 200 });
+    }) as typeof fetch;
+    const sleep = async (ms: number) => { slept.push(ms); };
+    const r = await fetchLedger(W, { url: "http://x", fetchImpl: mk(false), sleep, maxAttempts: 2 });
+    expect(r.entries).toHaveLength(1);
+    expect(slept).toContain(30_000);
+    await expect(fetchLedger(W, { url: "http://x", fetchImpl: mk(true), sleep, maxAttempts: 2 })).rejects.toThrow(/still rate-limited/);
+  });
+});

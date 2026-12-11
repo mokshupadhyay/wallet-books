@@ -118,24 +118,37 @@ export async function fetchLedger(
   }
   const entries: LedgerEntry[] = [];
   let done = 0;
+  const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const readOne = async (sig: string) => {
+    const file = o.cacheDir ? join(o.cacheDir, `${sig}.json`) : undefined;
+    let tx: ParsedTx | null;
+    if (file && existsSync(file)) tx = JSON.parse(readFileSync(file, "utf8")) as ParsedTx | null;
+    else {
+      tx = await rpc<ParsedTx | null>(o, "getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
+      if (file) {
+        mkdirSync(o.cacheDir!, { recursive: true });
+        writeFileSync(file, JSON.stringify(tx));
+      }
+    }
+    if (tx) entries.push(...parseTransaction(tx, wallet));
+    o.onProgress?.(++done, sigs.length);
+  };
+  // One stubborn rate limit must not end the run: park the transaction, cool down, try again. A ledger with a hole in it is never returned.
+  const parked: string[] = [];
   const queue = [...sigs];
   const worker = async () => {
     for (let sig = queue.shift(); sig !== undefined; sig = queue.shift()) {
-      const file = o.cacheDir ? join(o.cacheDir, `${sig}.json`) : undefined;
-      let tx: ParsedTx | null;
-      if (file && existsSync(file)) tx = JSON.parse(readFileSync(file, "utf8")) as ParsedTx | null;
-      else {
-        tx = await rpc<ParsedTx | null>(o, "getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]);
-        if (file) {
-          mkdirSync(o.cacheDir!, { recursive: true });
-          writeFileSync(file, JSON.stringify(tx));
-        }
-      }
-      if (tx) entries.push(...parseTransaction(tx, wallet));
-      o.onProgress?.(++done, sigs.length);
+      try { await readOne(sig); } catch (e) { if (!/HTTP (429|5\d\d)/.test((e as Error).message)) throw e; parked.push(sig); }
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, o.concurrency ?? 2) }, () => worker()));
+  for (let round = 1; parked.length > 0; round++) {
+    if (round > 4) throw new Error(`getTransaction: ${parked.length} transactions still rate-limited after cooling down. Run again (finished ones are cached) or set SOLANA_RPC_URL to a faster node.`);
+    await sleep(30_000);
+    for (const sig of parked.splice(0)) {
+      try { await readOne(sig); } catch (e) { if (!/HTTP (429|5\d\d)/.test((e as Error).message)) throw e; parked.push(sig); }
+    }
+  }
   entries.sort((a, b) => a.time - b.time || a.slot - b.slot || a.signature.localeCompare(b.signature) || a.mint.localeCompare(b.mint));
   return { entries, signaturesSeen: sigs.length, truncated };
 }
