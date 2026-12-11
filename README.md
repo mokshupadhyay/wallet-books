@@ -7,7 +7,7 @@
 [Powered by Coingecko API](https://www.coingecko.com/en/api/). Pool prices: [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com). Built for the Long Tail hackathon (Superteam Earn, Coingecko API, Solana).
 
 - Demo (no sign-in): https://wallet-books.vercel.app
-- Video (3 minutes or less): **TODO after upload**
+- Video (3 minutes or less, 2:12): https://youtu.be/TTBPAk7x8Ng
 
 ## The problem, in one case
 
