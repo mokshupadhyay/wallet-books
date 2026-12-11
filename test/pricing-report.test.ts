@@ -93,7 +93,7 @@ describe("pricing and the report", () => {
     // The viewer reads every key of the sample; the report may carry more (ledger, proofs), never fewer.
     for (const k of Object.keys(sample)) expect(Object.keys(r)).toContain(k);
     for (const k of Object.keys(sample.holdings[0])) expect(Object.keys(r.holdings[0]!)).toContain(k);
-    expect(r.attribution).toBe("Data by Coingecko API");
+    expect(r.attribution).toBe("Powered by Coingecko API");
     // SOL 2 x 160 = 320.00, USDC 5 x 1 = 5.00, FROG 1 x 0.002 = 0.00 (too small to show). Trusted: SOL + USDC. Thin pool and spike block FROG.
     expect(r.totals).toEqual({ allUsd: "325.00", trustedUsd: "325.00", unpricedCount: 1 });
     const frog = r.holdings.find((h) => h.symbol === "FROG")!;

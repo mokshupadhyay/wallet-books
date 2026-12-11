@@ -166,12 +166,26 @@ function totalsCard(r: Json): HTMLElement {
   const note = el("p", "note", "Trusted excludes holdings whose price has a warning.");
   const unpriced = num(totals.unpricedCount) ?? 0;
   if (unpriced > 0) note.append(" ", `${unpriced} holdings have no price and are not counted.`);
-  card.append(note);
+  card.append(note, attribution());
   const rec = obj(r.reconciliation);
   if (str(rec.rowsSumUsd) !== null) {
     card.append(el("p", "note", `Rows add up to ${usd(rec.rowsSumUsd)}; the total is ${usd(rec.totalUsd)} (difference ${usd(rec.differenceUsd)}). ${str(rec.note) ?? ""}`));
   }
   return card;
+}
+
+/** Coingecko's guide asks for a visible, linked attribution close to the data (brand.coingecko.com/resources/attribution-guide). */
+function attribution(): HTMLElement {
+  const p = el("p", "attribution");
+  const link = (text: string, href: string): HTMLElement => {
+    const a = el("a", "ext", text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  p.append("Prices: ", link("Powered by Coingecko API", "https://www.coingecko.com/en/api/"), ". Pool prices: ", link("On-chain data provided by GeckoTerminal", "https://www.geckoterminal.com"), ".");
+  return p;
 }
 
 /* ---------- 2b. what needs a check, before the long table ---------- */
@@ -232,7 +246,7 @@ function holdingsCard(r: Json): HTMLElement {
   }
   const tools = el("div", "tools");
   tools.append(search, mode, sort);
-  card.append(tools);
+  card.append(tools, attribution());
 
   const head = el("tr");
   for (const [label, cls] of COLUMNS) {
@@ -409,6 +423,7 @@ function transactionsCard(r: Json): HTMLElement | null {
   card.append(el("h2", undefined, "Transactions"));
   card.append(el("p", "note", `${count(ledger.inRange)} transactions up to ${str(r.asOf) ?? "the date"}. ${count(ledger.afterDate)} later ones were read too: the chain's balance now minus those is how the balance on the date is worked out.`));
 
+  card.append(attribution());
   const box = el("input");
   box.type = "checkbox";
   const label = el("label", "check-toggle");

@@ -2,8 +2,14 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Coingecko's terms ask for this wherever their data is shown. */
-export const ATTRIBUTION = "Data by Coingecko API";
+/**
+ * Wording from Coingecko's attribution guide (brand.coingecko.com/resources/attribution-guide, read 11 Dec 2026): a linked text,
+ * visible and close to the data. Pool prices come from the onchain (GeckoTerminal) endpoints and have their own line.
+ */
+export const ATTRIBUTION = "Powered by Coingecko API";
+export const ATTRIBUTION_URL = "https://www.coingecko.com/en/api/";
+export const ONCHAIN_ATTRIBUTION = "On-chain data provided by GeckoTerminal";
+export const ONCHAIN_ATTRIBUTION_URL = "https://www.geckoterminal.com";
 export const PRO_BASE = "https://pro-api.coingecko.com/api/v3";
 
 export interface CgOptions {

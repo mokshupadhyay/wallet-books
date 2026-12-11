@@ -4,7 +4,7 @@
   "asOfUnix": 1796515199,
   "transactionsRead": 300,
   "truncated": true,
-  "attribution": "Data by Coingecko API",
+  "attribution": "Powered by Coingecko API",
   "totals": {
     "allUsd": "3099801.13",
     "trustedUsd": "3090489.93",

@@ -1,7 +1,7 @@
 # Wallet Books: build plan (Long Tail, Trading & Financial Markets)
 
 Deadline: Tue 15 Dec 2026 23:59 UTC (Wed 16 Dec 05:29 IST). New work only, started 10 Dec.
-Rules to meet: uses Solana; "Data by Coingecko API" shown wherever data appears; key never committed.
+Rules to meet: uses Solana; Coingecko attribution (their guide's wording, "Powered by Coingecko API") shown wherever data appears; key never committed.
 
 ## What it does
 Give it a Solana wallet and a date. It answers: what was this wallet worth that day, how did it get there,

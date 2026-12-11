@@ -17,7 +17,8 @@ describe("Markdown statement", () => {
     const md = toMarkdown(demo);
     expect(md).toContain(`Trusted value | $${demo.totals.trustedUsd}`);
     expect(md).toContain("## Needs a check");
-    expect(md).toContain("Data by Coingecko API");
+    expect(md).toContain("[Powered by Coingecko API](https://www.coingecko.com/en/api/)");
+    expect(md).toContain("On-chain data provided by GeckoTerminal");
     expect(md).toContain(demo.fingerprint.root);
   });
   it("does not let a hostile token name break the table", () => {

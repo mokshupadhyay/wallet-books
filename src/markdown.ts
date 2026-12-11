@@ -1,3 +1,4 @@
+import { ATTRIBUTION_URL, ONCHAIN_ATTRIBUTION, ONCHAIN_ATTRIBUTION_URL } from "./coingecko.js";
 import type { Report } from "./run.js";
 
 /** Report text is untrusted (token names come from outside), so every cell is made safe for a Markdown table and link. */
@@ -11,7 +12,7 @@ const short = (s: string): string => (s.length > 12 ? `${s.slice(0, 6)}...${s.sl
 /** A plain Markdown statement of the report, for people who do not open the viewer. */
 export function toMarkdown(r: Report): string {
   const out: string[] = [];
-  out.push(`# Wallet statement: ${cell(short(r.wallet))} on ${r.asOf}`, "", `Wallet \`${r.wallet}\` (UTC end of day ${r.asOf}). ${r.attribution}.`, "");
+  out.push(`# Wallet statement: ${cell(short(r.wallet))} on ${r.asOf}`, "", `Wallet \`${r.wallet}\` (UTC end of day ${r.asOf}). [${r.attribution}](${ATTRIBUTION_URL}). [${ONCHAIN_ATTRIBUTION}](${ONCHAIN_ATTRIBUTION_URL}).`, "");
   out.push(`| | |`, `|---|---|`, `| Trusted value | ${usd(r.totals.trustedUsd)} |`, `| All priced value | ${usd(r.totals.allUsd)} |`, `| Holdings without a price (not counted) | ${r.totals.unpricedCount} |`, "");
   out.push(`Rows add up to ${usd(r.reconciliation.rowsSumUsd)} against a total of ${usd(r.reconciliation.totalUsd)} (difference ${usd(r.reconciliation.differenceUsd)}). ${r.reconciliation.note}`, "");
   const check = r.holdings.filter((h) => !h.trusted && h.valueUsd !== null);

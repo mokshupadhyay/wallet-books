@@ -4,10 +4,10 @@
 
 **What a Solana wallet was worth on any past date, how it got there, and which of the prices you can trust.**
 
-Data by Coingecko API. Built for the Long Tail hackathon (Superteam Earn, Coingecko API, Solana).
+[Powered by Coingecko API](https://www.coingecko.com/en/api/). Pool prices: [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com). Built for the Long Tail hackathon (Superteam Earn, Coingecko API, Solana).
 
 - Demo (no sign-in): **TODO after deploy**
-- Video: **TODO after upload**
+- Video (3 minutes or less): **TODO after upload**
 
 ## The problem, in one case
 
@@ -35,6 +35,23 @@ A treasurer is asked "what was our wallet worth on 5 December?" Most tools answe
 - Tax tools (Koinly, CoinTracker, CoinLedger) already value a wallet's history on past dates and compute gains. Their price warnings are about a **missing** price, with a manual override.
 - Wallets (Phantom, Solflare) hide the price of low-liquidity tokens, for the **current** price and without showing evidence.
 - In these searches we found no product that, for a **past date**, flags thin liquidity, stale prices, spikes and dust per token, shows the evidence next to each price, and gives a trusted-only total beside the all-priced one. Birdeye, Cielo, Step and Zerion were not checked, so this may be wrong.
+
+## How Coingecko API is used
+
+The prices are the product, so they come only from Coingecko and nothing is guessed. All calls are in `src/pricing.ts`, through the client in `src/coingecko.ts` (key only in a header, 429 and 5xx retried with `Retry-After`, answers cached on disk).
+
+| Need | Endpoint |
+|---|---|
+| Is the token a listed coin, and its symbol | `/coins/solana`, `/coins/solana/contract/{mint}` |
+| Price history for a listed coin | `/coins/solana/market_chart/range`, `/coins/solana/contract/{mint}/market_chart/range` |
+| Long-tail tokens with no listing: find the pools and their liquidity | `/onchain/networks/solana/tokens/{mint}/pools` |
+| Long-tail price: daily candles (open, high, low, close) | `/onchain/networks/solana/tokens/{mint}/ohlcv/day` |
+
+What the data decides: the price at the date, the **liquidity** of the pool behind it (below $10,000 means THIN_LIQUIDITY), how **old** the price is (over 2 days means STALE_PRICE), and the day's **high/low** (over 3 times means PRICE_SPIKE). Each row in the viewer shows the endpoint and the time of the price it used.
+
+## How Solana is used
+
+The wallet's own history is read from Solana (`src/solana.ts`): `getBalance` and `getTokenAccountsByOwner` for what the wallet holds now (SPL Token and Token-2022), and `getSignaturesForAddress` plus `getTransaction` for each transaction's before and after balances. The balance on an earlier date is the balance on chain now minus every later change, so it is exact without reading the whole history. The chain's own "balance after" numbers also give the ledger check, which finds a missing transaction.
 
 ## What is new
 
@@ -101,7 +118,8 @@ Measured on the demo wallet: 300 transactions read (175 up to the date, 109 afte
 - Network fees are inside the SOL change, not shown on their own.
 - Prices are hourly points (listed coins) or daily candles (long tail): a daily candle gives its open during the day and its close only once the day is over.
 - Needs a Coingecko key. The Pro host is used; a `COINGECKO_PLAN=demo` switch exists and was **not tested**. Whether the onchain endpoints work on a free plan was not checked.
-- Not tried on a real phone on mobile data. Judging criteria of the hackathon were not found when this was written (see the submission).
+- Not tried on a real phone on mobile data.
+- No pretend features: no live "paste any wallet" page. A hosted page would need the Coingecko key on a server; the viewer shows a real report and the command line makes new ones.
 - The demo wallet is a public DAO vault found in a third-party list; its owner is unconfirmed.
 
 ## Security and privacy
@@ -118,4 +136,4 @@ Written with Claude Code (Anthropic) under the author's direction: the code in `
 
 ## Licence
 
-MIT, see `LICENSE`. Data by Coingecko API.
+MIT, see `LICENSE`. [Powered by Coingecko API](https://www.coingecko.com/en/api/).

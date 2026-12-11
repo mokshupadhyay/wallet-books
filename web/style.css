@@ -256,3 +256,4 @@ table > tbody > tr:last-child > td { border-bottom: 0; }
   .totals { grid-template-columns: minmax(0, 1fr); }
   .total-value { font-size: 1.7rem; }
 }
+.attribution { color: var(--ink-soft); font-size: 0.82rem; margin: 8px 0 0; }
