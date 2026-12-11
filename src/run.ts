@@ -1,8 +1,7 @@
 import { anchoredBalances, checkContinuity, computePnL, laterChanges, openingEntries, sortEntries, valueWallet } from "./books.js";
 import type { Coingecko } from "./coingecko.js";
 import { buildPricing } from "./pricing.js";
-import { fingerprint } from "./fingerprint.js";
-import { buildReport, endOfDayUtc } from "./report.js";
+import { buildReport, endOfDayUtc, holdingsRoot } from "./report.js";
 import { fetchCurrentBalances, fetchLedger } from "./solana.js";
 
 export interface RunOptions {
@@ -71,7 +70,7 @@ export function compareReports(saved: Report, fresh: Report): { same: boolean; d
     for (const k of ["balance", "priceUsd", "valueUsd", "trusted"] as const) if (h[k] !== n[k]) differences.push({ mint, what: `${k}: ${String(h[k])} -> ${String(n[k])}` });
   }
   for (const mint of now.keys()) if (!old.has(mint)) differences.push({ mint, what: "in the fresh report, not in the saved one" });
-  const recomputed = fingerprint(saved.holdings).root;
+  const recomputed = holdingsRoot(saved.holdings);
   if (recomputed !== saved.fingerprint.root) differences.push({ mint: "-", what: "the saved report's holdings do not match its own fingerprint: the file was edited" });
   for (const k of ["allUsd", "trustedUsd", "unpricedCount"] as const) if (saved.totals[k] !== fresh.totals[k]) differences.push({ mint: "-", what: `totals.${k}: ${String(saved.totals[k])} -> ${String(fresh.totals[k])}` });
   return { same: differences.length === 0 && recomputed === fresh.fingerprint.root, differences };

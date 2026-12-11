@@ -57,6 +57,20 @@ export interface ReportHolding {
   proof: { nowOnChain: string; changesAfter: string; onDate: string } | null;
 }
 
+/**
+ * What the fingerprint covers: everything that is fixed for the wallet and the date. Left out on purpose, because they change
+ * after the date and a later rerun must still match: the balance on chain now and the changes since (`proof`), the pool's liquidity
+ * today (`liquidityUsd`, and the numbers inside flag texts), which come from the moment the report was made. `trusted` and the flag
+ * codes are covered, so a different liquidity that changes a verdict still shows.
+ */
+export function fingerprintLine(h: ReportHolding) {
+  return {
+    mint: h.mint, symbol: h.symbol, decimals: h.decimals, balance: h.balance, priceUsd: h.priceUsd, valueUsd: h.valueUsd,
+    source: h.source, trusted: h.trusted, flags: h.flags.map((f) => f.code).sort(), endpoint: h.endpoint, priceTime: h.priceTime, priceBasis: h.priceBasis,
+  };
+}
+export const holdingsRoot = (holdings: readonly ReportHolding[]): string => fingerprint(holdings.map(fingerprintLine)).root;
+
 /** The JSON the web viewer reads. Every amount is a decimal string made from exact integers. */
 export function buildReport(i: ReportInput) {
   const holdings: ReportHolding[] = i.valuation.holdings.map((h) => ({
@@ -81,7 +95,7 @@ export function buildReport(i: ReportInput) {
         }
       : null,
   }));
-  const fp = fingerprint(holdings);
+  const fpRoot = holdingsRoot(holdings);
   const symbolOf = new Map(i.valuation.holdings.map((h) => [h.mint, cleanName(h.symbol)] as const));
   const transactions: ReportTx[] = [];
   const bySig = new Map<string, LedgerEntry[]>();
@@ -136,7 +150,7 @@ export function buildReport(i: ReportInput) {
     },
     ...(i.continuity ? { continuity: i.continuity } : {}),
     ledger: { inRange: transactions.filter((t) => !t.afterDate).length, afterDate: transactions.filter((t) => t.afterDate).length, transactions },
-    fingerprint: { root: fp.root, lineCount: holdings.length, ledgerRoot },
+    fingerprint: { root: fpRoot, lineCount: holdings.length, ledgerRoot },
   };
 }
 

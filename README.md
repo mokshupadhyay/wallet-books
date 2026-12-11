@@ -99,7 +99,7 @@ Rules in the code, not in a prompt: there is no AI in the numbers. Amounts are i
 
 ## Tests and checks
 
-`npm run check` runs the type check (code and viewer) and **71 tests** (vitest). CI runs the same on every push and also fails if the committed viewer file is not what the source builds to. Tests worth knowing:
+`npm run check` runs the type check (code and viewer) and **72 tests** (vitest). CI runs the same on every push and also fails if the committed viewer file is not what the source builds to. Tests worth knowing:
 
 - a price from after the date is never used (we broke the code on purpose to confirm the test fails);
 - the ledger continuity check finds a missing transaction;
@@ -119,6 +119,7 @@ Measured on the demo wallet: 300 transactions read (175 up to the date, 109 afte
 - Prices are hourly points (listed coins) or daily candles (long tail): a daily candle gives its open during the day and its close only once the day is over.
 - **"Trusted" means "passed these checks", not "safe".** The checks are: a price exists, a pool has at least $10,000 of liquidity (today's liquidity, as the pools endpoint gives it, not the liquidity on the date), the price is under 2 days old, the day's range is under 3x, and the holding is under 10% of its pool. A token priced from a coin listing has no liquidity check. A token can be named like a famous one; names are shown as given by the pool.
 - A `.env` file in the folder you run the command from is loaded, so run it from a folder you trust.
+- The fingerprint covers what is fixed for the date (balances, prices, price times, flag codes, trusted). It leaves out what changes later: the balance now, the changes since, and the pool's liquidity, which the pools endpoint gives as of the moment of the run. A first `--fresh` check showed that these had made the fingerprint drift; that is why.
 - Needs a Coingecko key. The Pro host is used; a `COINGECKO_PLAN=demo` switch exists and was **not tested**. Whether the onchain endpoints work on a free plan was not checked.
 - Not tried on a real phone on mobile data.
 - No pretend features: no live "paste any wallet" page. A hosted page would need the Coingecko key on a server; the viewer shows a real report and the command line makes new ones.

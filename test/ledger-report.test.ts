@@ -140,3 +140,24 @@ describe("pricing refuses unsafe inputs", () => {
     expect(p.lookup(GOOD, asOf)).toBeUndefined();
   });
 });
+
+describe("the fingerprint is stable over time", () => {
+  it("does not change when only the balance now, the changes since, or today's pool liquidity change", async () => {
+    const mk = async (now: bigint, liquidity: string) => {
+      const cg = cgWith({
+        [`/onchain/networks/solana/tokens/${POOL}/pools`]: { data: [{ attributes: { address: "P", reserve_in_usd: liquidity, name: "A / SOL" } }] },
+        [`/onchain/networks/solana/tokens/${POOL}/ohlcv/day`]: { data: { attributes: { ohlcv_list: [[day, 1, 2, 1, 1.5, 1]] } } },
+      });
+      const es: LedgerEntry[] = [{ signature: "a", slot: 1, time: day, mint: POOL, delta: 10n, decimals: 0, post: 10n }];
+      const p = await buildPricing(cg, es, asOf);
+      const v = valueWallet(es, asOf, p.lookup, p.symbols, undefined, new Map([[POOL, { balance: 10n, decimals: 0 }]]));
+      return buildReport({ wallet: "W", asOfDate: "2026-12-05", asOf, transactionsRead: 1, truncated: false, valuation: v, pnl: computePnL(es, asOf, p.lookup), entries: es, lookup: p.lookup, nowOnChain: new Map([[POOL, now]]), laterChanges: new Map([[POOL, now - 10n]]) });
+    };
+    const a = await mk(10n, "50000");
+    const b = await mk(99n, "61234"); // wallet moved since, pool grew, same verdict
+    expect(b.holdings[0]!.proof!.nowOnChain).not.toBe(a.holdings[0]!.proof!.nowOnChain);
+    expect(b.fingerprint.root).toBe(a.fingerprint.root);
+    const c = await mk(10n, "500"); // thin pool: the verdict changes, so the fingerprint must too
+    expect(c.fingerprint.root).not.toBe(a.fingerprint.root);
+  });
+});
