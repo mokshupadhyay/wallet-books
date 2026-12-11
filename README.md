@@ -47,7 +47,7 @@ The prices are the product, so they come only from Coingecko and nothing is gues
 | Long-tail tokens with no listing: find the pools and their liquidity | `/onchain/networks/solana/tokens/{mint}/pools` |
 | Long-tail price: daily candles (open, high, low, close) | `/onchain/networks/solana/tokens/{mint}/ohlcv/day` |
 
-What the data decides: the price at the date, the **liquidity** of the pool behind it (below $10,000 means THIN_LIQUIDITY), how **old** the price is (over 2 days means STALE_PRICE), and the day's **high/low** (over 3 times means PRICE_SPIKE). Each row in the viewer shows the endpoint and the time of the price it used.
+What the data decides: the price at the date (the last one known at or before it, never a later one), the **liquidity** of the pool behind it (below $10,000 means THIN_LIQUIDITY), how **old** the price is (over 2 days means STALE_PRICE), and the day's **high/low** (over 3 times means PRICE_SPIKE). Each row in the viewer shows the endpoint and the time of the price it used.
 
 ## How Solana is used
 
@@ -63,7 +63,7 @@ Everything in this repository was written from 10 Dec 2026 on (see the commit hi
 | Solana reader: SOL and token balance changes per transaction, rate-limit parking, disk cache | `src/solana.ts` |
 | Balance on a date = balance on chain now minus later changes (exact without the full history) | `src/books.ts` |
 | Prices from the Coingecko API at the date, never from after it | `src/pricing.ts` |
-| Trust flags: NO_PRICE, THIN_LIQUIDITY, STALE_PRICE, PRICE_SPIKE, DUST | `src/flags.ts` |
+| Trust flags: NO_PRICE, THIN_LIQUIDITY, LARGE_VS_POOL, STALE_PRICE, PRICE_SPIKE, DUST | `src/flags.ts` |
 | FIFO cost basis, ledger continuity check, fingerprint (Merkle root) | `src/books.ts`, `src/fingerprint.ts` |
 | Report JSON, Markdown statement, `verify` command | `src/report.ts`, `src/markdown.ts`, `src/run.ts`, `src/cli.ts` |
 | Static viewer | `web/` |
@@ -99,13 +99,13 @@ Rules in the code, not in a prompt: there is no AI in the numbers. Amounts are i
 
 ## Tests and checks
 
-`npm run check` runs the type check (code and viewer) and **60 tests** (vitest). CI runs the same on every push and also fails if the committed viewer file is not what the source builds to. Tests worth knowing:
+`npm run check` runs the type check (code and viewer) and **71 tests** (vitest). CI runs the same on every push and also fails if the committed viewer file is not what the source builds to. Tests worth knowing:
 
 - a price from after the date is never used (we broke the code on purpose to confirm the test fails);
 - the ledger continuity check finds a missing transaction;
 - hostile token names and links do nothing in the viewer or the Markdown;
 - the API key never appears in a URL, a cache file or an error;
-- a rerun fingerprint matches (`verify` on the real demo wallet returned MATCH).
+- a rerun fingerprint matches, and an edited report is caught (`verify` on the real demo wallet returned MATCH; `--fresh` asks the chain and Coingecko again with no cache).
 
 Measured on the demo wallet: 300 transactions read (175 up to the date, 109 after, rest before the window of cost basis), 87 holdings (38 trusted, 7 flagged, 42 with no price), ledger check 477 links and 0 breaks, a cached rerun takes about 2 seconds, a first run makes about 165 Coingecko calls. The first run on the public RPC was slow because of its rate limits; that time was not measured.
 
@@ -117,6 +117,8 @@ Measured on the demo wallet: 300 transactions read (175 up to the date, 109 afte
 - Only SOL and SPL tokens (including Token-2022). Not read: NFTs, staked SOL accounts, positions inside DeFi programs (a position that is a token is read as that token).
 - Network fees are inside the SOL change, not shown on their own.
 - Prices are hourly points (listed coins) or daily candles (long tail): a daily candle gives its open during the day and its close only once the day is over.
+- **"Trusted" means "passed these checks", not "safe".** The checks are: a price exists, a pool has at least $10,000 of liquidity (today's liquidity, as the pools endpoint gives it, not the liquidity on the date), the price is under 2 days old, the day's range is under 3x, and the holding is under 10% of its pool. A token priced from a coin listing has no liquidity check. A token can be named like a famous one; names are shown as given by the pool.
+- A `.env` file in the folder you run the command from is loaded, so run it from a folder you trust.
 - Needs a Coingecko key. The Pro host is used; a `COINGECKO_PLAN=demo` switch exists and was **not tested**. Whether the onchain endpoints work on a free plan was not checked.
 - Not tried on a real phone on mobile data.
 - No pretend features: no live "paste any wallet" page. A hosted page would need the Coingecko key on a server; the viewer shows a real report and the command line makes new ones.
@@ -128,7 +130,7 @@ Measured on the demo wallet: 300 transactions read (175 up to the date, 109 afte
 - The Solana RPC you use sees the wallet address and your IP. Coingecko sees token addresses and your key, never the wallet address. Nothing else leaves your machine. The viewer makes no request except to load the demo report.
 - The tool stores no accounts, cookies or personal data. Wallet addresses are public. This is not a statement of legal compliance in any country.
 - Token names come from whoever created the token, so they are treated as untrusted: stripped of control characters, shortened, shown as plain text (never HTML), escaped in Markdown. Explorer links are built only from strings that look like addresses. The hosting config (`vercel.json`) sets a strict Content-Security-Policy.
-- Security review: **TODO, add the result of the review before submitting.**
+- Security review (11 Dec 2026): one agent looked for problems, a second tried to disprove each of its 12 findings by running real inputs. 11 were confirmed or partly confirmed and 1 was disproved (the esbuild version is pinned now anyway). Fixed: a signature from a hostile RPC node could write a file outside the cache folder; a transaction the node no longer has was cached as empty and dropped; `verify` could print MATCH for an edited report; a negative balance counted as trusted; prices below 1e-10 became $0; a candle with a missing high or low skipped the spike check; a mint with path characters reached a Coingecko URL; absurd token amounts or decimals crashed the run; a token name could become a clickable link in the Markdown; the viewer's digit grouping was slow on a 1 MB number; `verify` always reused the cache (`--fresh` now asks again). Partly fixed: scam tokens in a big pool (new LARGE_VS_POOL flag; the limits below say what remains). Not fixed, documented: the `.env` in the current folder is loaded. Each fix has a test, and we broke the code on purpose to check the important ones fail. This was two agents, not a professional audit.
 
 ## AI use
 
